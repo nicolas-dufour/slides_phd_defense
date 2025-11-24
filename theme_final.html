@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Final Theme - Deep Glass Vibrant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Fira+Code&display=swap');
+
+        :root {
+            /* Deep Focus Palette */
+            --bg-primary: #121212;
+            --text-primary: #E0E0E0;
+            --text-secondary: #A0A0A0;
+
+            /* Vibrant Accents */
+            --accent-core: #4FD1C5;
+            /* Teal */
+            --accent-highlight: #F6AD55;
+            /* Orange */
+            --accent-noise: #FC8181;
+            /* Red */
+            --accent-success: #68D391;
+            /* Green */
+        }
+
+        body {
+            background-color: var(--bg-primary) !important;
+            /* Subtle colorful glow in background */
+            background-image:
+                radial-gradient(circle at 15% 25%, rgba(79, 209, 197, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(246, 173, 85, 0.15) 0%, transparent 25%);
+        }
+
+        .reveal {
+            font-family: 'Outfit', sans-serif !important;
+            color: var(--text-primary) !important;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            font-family: 'Outfit', sans-serif !important;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 {
+            text-shadow: 0 0 20px rgba(79, 209, 197, 0.3);
+        }
+
+        .reveal h2 {
+            color: var(--accent-core);
+        }
+
+        .reveal h3 {
+            color: var(--accent-highlight);
+        }
+
+        /* Glass Cards */
+        .card {
+            background: rgba(30, 30, 30, 0.6);
+            /* Slightly darker for contrast */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        /* Colorful Borders for emphasis */
+        .card.highlight {
+            border-left: 4px solid var(--accent-highlight);
+        }
+
+        .card.core {
+            border-left: 4px solid var(--accent-core);
+        }
+
+        /* Code */
+        .reveal pre code {
+            font-family: 'Fira Code', monospace;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Math */
+        .katex {
+            font-size: 1.1em !important;
+        }
+
+        .math-highlight {
+            color: var(--accent-core);
+            font-weight: bold;
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Color Swatches for Demo */
+        .swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Title -->
+            <section>
+                <h1>Deep Glass Vibrant</h1>
+                <p style="color: var(--text-secondary)">Glassmorphism + Rich Colors.</p>
+                <div style="margin-top: 20px;">
+                    <span class="swatch" style="background: var(--accent-core)"></span>
+                    <span class="swatch" style="background: var(--accent-highlight)"></span>
+                    <span class="swatch" style="background: var(--accent-noise)"></span>
+                    <span class="swatch" style="background: var(--accent-success)"></span>
+                </div>
+            </section>
+
+            <!-- Slide 2: Content -->
+            <section>
+                <h3>Coherence Aware Diffusion</h3>
+                <div class="cols">
+                    <div class="card core">
+                        <h4 style="color: var(--accent-core); margin-top:0;">The Concept</h4>
+                        <ul style="font-size: 0.8em; opacity: 0.9; list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;">❌ Datasets are <strong
+                                    style="color: var(--accent-noise)">noisy</strong>.</li>
+                            <li style="margin-bottom: 10px;">⚠️ Filtering <span
+                                    style="color: var(--accent-highlight)">reduces diversity</span>.</li>
+                            <li style="margin-bottom: 10px;">✅ <strong>Solution:</strong> Condition on quality $c$.</li>
+                        </ul>
+                    </div>
+                    <div class="card"
+                        style="height: 200px; display: flex; align-items: center; justify-content: center; opacity: 0.8;">
+                        <span style="color: var(--text-secondary)">[Image Placeholder]</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Code & Math -->
+            <section>
+                <h3>Implementation</h3>
+                <div class="card highlight" style="text-align: center; margin-bottom: 20px;">
+                    \[ L_\text{simple} = \mathbb{E}[\left\lVert \epsilon - \epsilon_{\theta}(X_t, y,
+                    \textcolor{#4FD1C5}{c}, t)\right\rVert] \]
+                </div>
+                <pre><code data-trim data-noescape>
+def train_step(x, y, coherence):
+    # Condition on coherence score 'c'
+    noise_pred = model(x, y, c=coherence)
+    return loss
+                    </code></pre>
+            </section>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script>Reveal.initialize({ hash: true, plugins: [RevealMath.KaTeX, RevealHighlight] });</script>
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!-- Slide 1: Cover -->
+<section>
+    <div class="fit-screen">
+        <h1 class="r-fit-text"
+            style="text-transform: uppercase; letter-spacing: 0.1em; background: linear-gradient(to right, var(--accent-core), var(--accent-highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Efficient Generative Models</h1>
+        <h2 style="font-weight: 300; color: var(--text-primary);">through Conditioning</h2>
+        <div style="margin-top: 60px;">
+            <p style="font-size: 1.5em; font-weight: bold;">Nicolas Dufour</p>
+            <p class="text-secondary">PhD Defense • 26/11/2025</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 2: Table of Contents -->
+<section>
+    <h3>Overview</h3>
+    <div class="card text-left" style="padding: 40px;">
+        <ul style="list-style: none; padding: 0;">
+            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
+                <span class="text-core">1. Introduction</span>
+            </li>
+            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
+                <span class="text-core">2. Part I: Making the most out of text to image data</span>
+                <ul style="font-size: 0.8em; margin-left: 40px; color: var(--text-secondary);">
+                    <li>Coherence Aware Diffusion (CAD)</li>
+                    <li>Multi-Reward Conditioning (MIRO)</li>
+                    <li>Text-to-Image on ImageNet</li>
+                </ul>
+            </li>
+            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
+                <span class="text-core">3. Part II: Solving Computer Vision Tasks through Generative Models</span>
+                <ul style="font-size: 0.8em; margin-left: 40px; color: var(--text-secondary);">
+                    <li>Geolocation (Plonk)</li>
+                </ul>
+            </li>
+            <li class="fragment fade-in" style="font-size: 1.2em;">
+                <span class="text-core">4. Conclusion</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Slide 3.1: The Generative Revolution -->
+<section>
+    <h3>From Blurry to Photorealism</h3>
+    <div class="grid-2">
+        <div class="card fragment fade-in">
+            <p><strong>Evolution:</strong> Generative models have evolved from low-res VAEs to hyper-realistic
+                Diffusion.</p>
+            <p style="margin-top: 20px;"><strong>The Missing Piece:</strong> We have <span
+                    class="text-core">Quality</span>, but we lack <span class="text-highlight">Control</span>.</p>
+            <p style="margin-top: 20px;"><strong>Goal:</strong> Moving from "Generating Data" to "Designing Content".
+            </p>
+        </div>
+        <div class="fragment fade-in" style="position: relative;">
+            <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
+                <div>
+                    <img src="assets/intro/vae_blur.jpg" alt="VAE 2014" style="height: 300px;">
+                    <p class="text-secondary" style="font-size: 0.6em;">2014 (VAE)</p>
+                </div>
+                <div style="font-size: 2em;">&rarr;</div>
+                <div>
+                    <img src="assets/intro/flux_realism.jpg" alt="Diffusion 2025" style="height: 300px;">
+                    <p class="text-secondary" style="font-size: 0.6em;">2025 (Diffusion)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.2: The Problem -->
+<section>
+    <h3>The Control Gap</h3>
+    <div class="grid-3">
+        <div class="card fragment fade-up">
+            <div style="font-size: 3em; margin-bottom: 20px;">🎯</div>
+            <h4>1. Alignment</h4>
+            <p style="font-size: 0.8em;">Models often fail to align with human preferences or abstract concepts.</p>
+        </div>
+        <div class="card fragment fade-up" style="transition-delay: 0.1s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">📉</div>
+            <h4>2. Efficiency</h4>
+            <p style="font-size: 0.8em;">Training requires massive, curated datasets (Billion-scale).</p>
+        </div>
+        <div class="card fragment fade-up" style="transition-delay: 0.2s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">🎲</div>
+            <h4>3. Reliability</h4>
+            <p style="font-size: 0.8em;">Deterministic outputs hide uncertainty, making them brittle for decision
+                making.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.3: Motivation -->
+<section>
+    <h3>Why does this matter?</h3>
+    <div class="grid-2">
+        <div class="card">
+            <ul>
+                <li class="fragment fade-in" style="margin-bottom: 20px;">
+                    <strong>Creative Tools:</strong> Precise editing requires perfect adherence.
+                    <br><span class="text-secondary" style="font-size: 0.8em;">(e.g., "Keep the identity, change the
+                        light")</span>
+                </li>
+                <li class="fragment fade-in" style="margin-bottom: 20px;">
+                    <strong>Science & Medicine:</strong> Rare diseases or scientific phenomena lack "Big Data".
+                </li>
+                <li class="fragment fade-in">
+                    <strong>Safety:</strong> Autonomous systems need to know <em>what they don't know</em>
+                    (Uncertainty).
+                </li>
+            </ul>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <img src="assets/intro/creative_tool.jpg" class="fragment fade-in" style="width: 100%; border-radius: 8px;">
+            <img src="assets/intro/medical_scan.jpg" class="fragment fade-in" style="width: 100%; border-radius: 8px;">
+            <img src="assets/intro/autonomous_car.jpg" class="fragment fade-in"
+                style="width: 100%; border-radius: 8px; grid-column: span 2;">
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.4: Thesis Statement -->
+<section>
+    <div class="card highlight" style="padding: 60px; text-align: center;">
+        <h2 style="line-height: 1.4;">
+            "The next frontier for generative AI lies in developing models that are not only <span
+                class="text-primary">Powerful</span>, but also <span class="text-core">Efficient</span>, <span
+                class="text-core">Aligned</span>, and <span class="text-core">Reliable</span>."
+        </h2>
+        <p style="margin-top: 40px; font-size: 1.2em; color: var(--text-secondary);">
+            <strong>Focus:</strong> Data Efficiency, Multi-Reward Alignment, and Probabilistic Reasoning.
+        </p>
+    </div>
+</section>
+
+<!-- Slide 3.5: Contributions Overview -->
+<section>
+    <h3>Contributions</h3>
+    <div class="grid-3">
+        <div class="card fragment fade-right">
+            <h4>1. Data Efficiency & Quality</h4>
+            <ul>
+                <li>Coherence Aware Diffusion (CAD)</li>
+                <li>Text-to-Image on ImageNet</li>
+            </ul>
+        </div>
+        <div class="card fragment fade-right">
+            <h4>2. Multi-Objective Alignment</h4>
+            <ul>
+                <li>Multi-Reward Optimization (MIRO)</li>
+            </ul>
+        </div>
+        <div class="card fragment fade-right">
+            <h4>3. Probabilistic Vision</h4>
+            <ul>
+                <li>Generative Geolocation (Plonk)</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.6: Background Header -->
+<section>
+    <div class="fit-screen">
+        <h1 class="r-fit-text">Background</h1>
+        <h2>Generative Models</h2>
+        <p class="text-secondary">Understanding the foundations.</p>
+    </div>
+</section>
+
+<!-- Slide 3.7: The Generative Landscape -->
+<section>
+    <h3>Families of Generative Models</h3>
+    <div class="grid-2">
+        <div class="card">
+            <ul>
+                <li class="fragment fade-in"><strong>GANs:</strong> High quality, hard to train (Adversarial).</li>
+                <li class="fragment fade-in"><strong>VAEs:</strong> Easy to train, blurry results (Lower bound).</li>
+                <li class="fragment fade-in"><strong>Autoregressive:</strong> Discrete, slow sampling.</li>
+                <li class="fragment fade-in"><strong class="text-core">Diffusion / Flows:</strong> The sweet spot.
+                    Iterative refinement, stable training.</li>
+            </ul>
+        </div>
+        <div>
+            <img src="assets/intro/gen_landscape.png" alt="Generative Landscape">
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.8: The Goal (Vector Field Animation) -->
+<section>
+    <h3>Learning the Data Distribution</h3>
+    <div class="grid-2">
+        <div class="card">
+            <p><strong>Objective:</strong> Learn to sample from $p_{data}(x)$.</p>
+            <p><strong>Challenge:</strong> $p_{data}$ is complex and high-dimensional.</p>
+            <p class="fragment fade-in"><strong>Idea:</strong> Don't model $p(x)$ directly. Model the <strong
+                    class="text-core">Vector Field</strong> that points to it.</p>
+        </div>
+        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
+            <canvas id="vector-field-canvas" style="width: 100%; height: 100%;"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.9: Diffusion: The Forward Process (Animation) -->
+<section>
+    <h3>Destroying Information</h3>
+    <div class="grid-2">
+        <div class="card">
+            <p><strong>Forward Process:</strong> Slowly add noise until data becomes pure Gaussian noise.</p>
+            <div style="margin: 20px 0;">
+                $$q(x_t | x_{t-1}) = \mathcal{N}(x_t; \sqrt{1-\beta_t}x_{t-1}, \beta_t I)$$
+            </div>
+            <p class="text-secondary">This process is fixed and requires no learning.</p>
+        </div>
+        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
+            <canvas id="forward-diffusion-canvas" style="width: 100%; height: 100%;"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.10: Diffusion: The Reverse Process (Animation) -->
+<section>
+    <h3>Creating Information</h3>
+    <div class="grid-2">
+        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
+            <canvas id="reverse-diffusion-canvas" style="width: 100%; height: 100%;"></canvas>
+        </div>
+        <div class="card">
+            <p><strong>Reverse Process:</strong> Learn to remove the noise step-by-step.</p>
+            <p><strong>Training:</strong> Predict the noise $\epsilon$ added at each step.</p>
+            <div style="margin: 20px 0;">
+                $$\mathcal{L} = ||\epsilon - \epsilon_\theta(x_t, t)||^2$$
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.11: Flow Matching (Animation) -->
+<section>
+    <h3>Unifying Perspective: Flow Matching</h3>
+    <div class="grid-2">
+        <div class="card">
+            <ul>
+                <li class="fragment fade-in"><strong>Diffusion</strong> is a specific path (SDE).</li>
+                <li class="fragment fade-in"><strong>Flow Matching</strong> generalizes this to <em>any</em> path (ODE).
+                </li>
+                <li class="fragment fade-in">We learn a velocity field $v_t(x)$ that transports probability mass.</li>
+                <li class="fragment fade-in text-core">Allows for straighter, faster paths.</li>
+            </ul>
+        </div>
+        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
+            <canvas id="flow-matching-canvas" style="width: 100%; height: 100%;"></canvas>
+        </div>
+    </div>
+</section>
+
+<script src="slides/js/related_work.js"></script>
+<script>
+    // Initialize animations when the script loads
+    if (window.initVectorFieldAnimation) window.initVectorFieldAnimation('vector-field-canvas');
+    if (window.initForwardDiffusionAnimation) window.initForwardDiffusionAnimation('forward-diffusion-canvas');
+    if (window.initReverseDiffusionAnimation) window.initReverseDiffusionAnimation('reverse-diffusion-canvas');
+    if (window.initFlowMatchingAnimation) window.initFlowMatchingAnimation('flow-matching-canvas');
+</script>

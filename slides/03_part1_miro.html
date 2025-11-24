@@ -1,0 +1,122 @@
+<!-- Slide 4.2: Transition to MIRO -->
+<section>
+    <div class="fit-screen">
+        <h2>Beyond Single Metric Coherence</h2>
+        <div class="card" style="margin-top: 40px;">
+            <ul>
+                <li class="fragment fade-in">CAD improves text alignment significantly.</li>
+                <li class="fragment fade-in"><strong>But:</strong> CLIP is just one metric (Text Coherence).</li>
+                <li class="fragment fade-in text-highlight"><strong>Question:</strong> What about other criteria?
+                    Aesthetics? Human Preference?</li>
+                <li class="fragment fade-in text-core" style="margin-top: 20px;"><strong>Goal:</strong> Can we align
+                    diffusion models with <em>human preferences</em> using multiple rewards?</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.3.1: The Alignment Problem -->
+<section id="pipeline-comparison-slide">
+    <h3>T2I Models: Powerful but Misaligned</h3>
+    <div class="fit-screen"
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div id="pipelineComparisonAnimation" style="width: 100%; height: 600px; margin: 0 auto;"></div>
+        <!-- Hidden fragments to trigger animation steps -->
+        <div class="fragment" data-fragment-index="1"></div>
+        <div class="fragment" data-fragment-index="2"></div>
+        <div class="fragment" data-fragment-index="3"></div>
+        <div class="fragment" data-fragment-index="4"></div>
+        <div class="fragment" data-fragment-index="5"></div>
+        <div class="fragment" data-fragment-index="6"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.2: Flaws of Standard Alignment -->
+<section>
+    <h3>Why Standard Alignment Fails</h3>
+    <div class="grid-3">
+        <div class="card text-center fragment fade-up">
+            <div style="font-size: 3em; margin-bottom: 20px;">🗑️</div>
+            <h4>Wasteful</h4>
+            <p style="font-size: 0.8em;">Discards "low-quality" data. Model doesn't learn <em>why</em> it's bad.</p>
+        </div>
+        <div class="card text-center fragment fade-up" style="transition-delay: 0.1s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">💥</div>
+            <h4>Brittle</h4>
+            <p style="font-size: 0.8em;">"Reward Hacking". Optimizing one reward often hurts others.</p>
+        </div>
+        <div class="card text-center fragment fade-up" style="transition-delay: 0.2s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">🧩</div>
+            <h4>Complex</h4>
+            <p style="font-size: 0.8em;">Adds multiple optimization stages.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.3.3: The MIRO Approach -->
+<section>
+    <h3>Don't Filter. Condition. (Again)</h3>
+    <div class="card core">
+        <p><strong>Key Question:</strong> Can we teach the model to trade off multiple rewards <em>from the
+                beginning</em>?</p>
+        <p class="text-core" style="margin-top: 20px; font-size: 1.2em;"><strong>MIRO</strong>: Multi-Objective Reward
+            Conditioning.</p>
+    </div>
+    <div class="card highlight text-center" style="margin-top: 40px;">
+        \[ p(x|c) \rightarrow p(x|c, r_1, \dots, r_N) \]
+    </div>
+</section>
+
+<!-- Slide 4.3.4: MIRO Training -->
+<section id="miro-slide">
+    <h3>MIRO Training Mechanism</h3>
+    <div class="card" style="height: 600px; position: relative;">
+        <div id="miroAnimation" style="width: 100%; height: 100%;"></div>
+        <!-- Hidden fragments to trigger animation steps -->
+        <div class="fragment" data-fragment-index="1"></div>
+        <div class="fragment" data-fragment-index="2"></div>
+        <div class="fragment" data-fragment-index="3"></div>
+        <div class="fragment" data-fragment-index="4"></div>
+        <div class="fragment" data-fragment-index="5"></div>
+    </div>
+    <script src="slides/js/p5.min.js"></script>
+    <script src="slides/js/miro_animation.js"></script>
+    <script src="slides/js/pipeline_comparison_animation.js"></script>
+    <script>
+        // Function to check if we should start the animation
+        function checkAnimations() {
+            const currentSlide = Reveal.getCurrentSlide();
+            if (currentSlide.id === 'miro-slide') {
+                if (window.initMiroAnimation) {
+                    window.initMiroAnimation();
+                }
+            }
+            if (currentSlide.id === 'pipeline-comparison-slide') {
+                if (window.initPipelineComparisonAnimation) {
+                    window.initPipelineComparisonAnimation();
+                }
+            }
+        }
+
+        // Hook into Reveal.js events
+        if (window.Reveal) {
+            Reveal.on('slidechanged', checkAnimations);
+            Reveal.on('ready', checkAnimations);
+
+            // Also handle fragment events
+            Reveal.on('fragmentshown', event => {
+                if (window.miroAnim && typeof window.miroAnim.advance === 'function') {
+                    window.miroAnim.advance();
+                }
+                if (window.pipelineComparisonAnim && typeof window.pipelineComparisonAnim.advance === 'function') {
+                    window.pipelineComparisonAnim.advance();
+                }
+            });
+            Reveal.on('fragmenthidden', event => {
+                if (window.miroAnim && typeof window.miroAnim.retreat === 'function') {
+                    window.miroAnim.retreat();
+                }
+            });
+        }
+    </script>
+</section>

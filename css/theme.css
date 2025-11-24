@@ -1,0 +1,296 @@
+/* Deep Glass Vibrant Theme */
+
+/* 1. Imports & Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Color Palette */
+    --bg-primary: #121212;
+    --text-primary: #E0E0E0;
+    --text-secondary: #A0A0A0;
+
+    /* Accents */
+    --accent-core: #4FD1C5;
+    /* Teal */
+    --accent-highlight: #F6AD55;
+    /* Orange */
+    --accent-noise: #FC8181;
+    /* Red */
+    --accent-success: #68D391;
+    /* Green */
+
+    /* Card Styles */
+    --card-bg: rgba(30, 30, 30, 0.6);
+    --card-border: 1px solid rgba(255, 255, 255, 0.1);
+    --card-radius: 16px;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --glass-blur: blur(12px);
+}
+
+/* 2. Global Reset & Typography */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    /* Reveal.js handles scrolling */
+}
+
+.reveal {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+}
+
+/* Background Gradient */
+/* Background Gradient */
+/* .reveal .slides section {
+   This ensures the gradient is visible if applied to section, 
+   but typically we want a global background. 
+   For Reveal.js, we often set data-background on sections or a global background div.
+   Here we set a default background for the body/reveal container if not overridden. 
+} */
+
+.reveal-viewport {
+    background: radial-gradient(circle at top left, rgba(79, 209, 197, 0.15), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(246, 173, 85, 0.15), transparent 40%),
+        var(--bg-primary);
+}
+
+/* Headings */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    /* Tight tracking */
+    color: var(--text-primary);
+    text-transform: none;
+    margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+    font-size: 3.5em;
+}
+
+.reveal h2 {
+    font-size: 2.5em;
+    color: var(--accent-core);
+}
+
+.reveal h3 {
+    font-size: 1.8em;
+}
+
+/* Text */
+.reveal p {
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.reveal strong {
+    font-weight: 700;
+    color: var(--accent-highlight);
+}
+
+.reveal em {
+    font-style: italic;
+    color: var(--accent-core);
+}
+
+/* 3. Components */
+
+/* Glass Cards */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+    margin: 1rem;
+    box-sizing: border-box;
+}
+
+/* Images */
+.reveal img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Images inside cards */
+.card img {
+    border-radius: calc(var(--card-radius) - 4px);
+    /* Slightly less radius to fit inside */
+}
+
+/* Standalone Images (Glass Border Effect) */
+.reveal section>img {
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+/* Code Blocks */
+.reveal pre {
+    background: rgba(0, 0, 0, 0.6);
+    border: var(--card-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.reveal code {
+    font-family: 'Fira Code', monospace;
+    color: var(--accent-core);
+}
+
+/* Equations */
+.reveal .katex-display {
+    font-size: 1.1em;
+    margin: 1.5em 0;
+}
+
+/* 4. Layout Utilities */
+
+/* Grid System (Simple 12-column inspired) */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.cols {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.cols>* {
+    flex: 1;
+}
+
+/* 5. Utility Classes */
+.text-core {
+    color: var(--accent-core) !important;
+}
+
+.text-highlight {
+    color: var(--accent-highlight) !important;
+}
+
+.text-noise {
+    color: var(--accent-noise) !important;
+}
+
+.text-success {
+    color: var(--accent-success) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.fit-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reveal.js Overrides for specific elements */
+.reveal .controls {
+    color: var(--accent-core);
+}
+
+.reveal .progress {
+    color: var(--accent-core);
+}
+
+.reveal .progress span {
+    background-color: var(--accent-core);
+}
+
+/* Custom Fragments */
+.reveal .slides section .fragment.semi-fade-out {
+    opacity: 1;
+    visibility: visible;
+}
+
+.reveal .slides section .fragment.semi-fade-out.visible {
+    opacity: 0.3;
+}
+
+/* Publication List Styles */
+.pub-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 80vh;
+    /* Ensure it fits */
+}
+
+.pub-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.pub-item.highlight {
+    background: rgba(79, 209, 197, 0.1);
+    /* accent-core with opacity */
+    border-left: 3px solid var(--accent-core);
+}
+
+.pub-year {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--text-secondary);
+    min-width: 45px;
+}
+
+.pub-content {
+    flex: 1;
+    line-height: 1.4;
+}

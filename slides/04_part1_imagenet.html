@@ -1,0 +1,79 @@
+<!-- Slide 4.4: Transition to ImageNet -->
+<section>
+    <div class="fit-screen">
+        <h2>Data Scarcity & Transparency</h2>
+        <div class="card" style="margin-top: 40px;">
+            <ul>
+                <li class="fragment fade-in">We improved quality (CAD) and alignment (MIRO).</li>
+                <li class="fragment fade-in"><strong>Remaining Issue:</strong> Data Availability.</li>
+                <li class="fragment fade-in">Huge datasets are often private, decaying, or contain NSFW content.</li>
+                <li class="fragment fade-in text-highlight" style="margin-top: 20px;"><strong>Question:</strong> What if
+                    we
+                    don't have massive web-scale data?</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.4.1: The Data Problem -->
+<section>
+    <h3>The State of T2I Datasets</h3>
+    <div class="grid-3">
+        <div class="card text-center fragment fade-up">
+            <div style="font-size: 3em; margin-bottom: 20px;">⚠️</div>
+            <h4>Reproducibility</h4>
+            <p style="font-size: 0.8em;">Private datasets or decaying web-scrapes.</p>
+        </div>
+        <div class="card text-center fragment fade-up" style="transition-delay: 0.1s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">🔍</div>
+            <h4>Attribution</h4>
+            <p style="font-size: 0.8em;">Hard to analyze or credit sources in massive pools.</p>
+        </div>
+        <div class="card text-center fragment fade-up" style="transition-delay: 0.2s;">
+            <div style="font-size: 3em; margin-bottom: 20px;">☢️</div>
+            <h4>Safety</h4>
+            <p style="font-size: 0.8em;">High prevalence of NSFW or toxic content.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.4.2: The ImageNet Solution -->
+<section>
+    <h3>Back to Basics: ImageNet</h3>
+    <div class="card core">
+        <p><strong>Proposal:</strong> Use ImageNet. Everyone has it. It's clean(er).</p>
+        <p><strong>Challenge:</strong> It's small and class-labeled, not captioned.</p>
+    </div>
+    <div class="grid-3" style="margin-top: 40px; align-items: center;">
+        <div class="card highlight fragment fade-right text-center">
+            <h4>1. Recaptioning</h4>
+            <p>Using VLMs</p>
+        </div>
+        <div class="card highlight fragment fade-right text-center">
+            <h4>2. Regularization</h4>
+            <p>Prevent Overfitting</p>
+        </div>
+        <div class="card highlight fragment fade-right text-center">
+            <h4>3. Augmentation</h4>
+            <p>CutMix</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.4.3: Performance -->
+<section>
+    <h3>Small Data, Big Results</h3>
+    <p>Can reach performance comparable to models trained on much larger datasets.</p>
+    <img src="assets/t2i_imagenet/imagenet_perf.jpg" alt="ImageNet Performance" class="hero">
+</section>
+
+<!-- Slide 4.4.4: Qualitative Comparison -->
+<section>
+    <h3>ImageNet T2I Samples</h3>
+    <img src="assets/t2i_imagenet/quali_comp.jpg" alt="Qualitative Comparison" class="hero">
+</section>
+
+<!-- Slide 4.4.5: Gallery -->
+<section data-background-image="assets/t2i_imagenet/quali_wall_imagenet.jpg" data-background-size="contain"
+    data-background-color="#000">
+</section>

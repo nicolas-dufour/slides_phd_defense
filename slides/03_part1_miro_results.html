@@ -1,0 +1,361 @@
+<!-- Slide 4.3.5: Efficiency -->
+<section id="miro-training-slide">
+    <h3>Faster Training Convergence</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
+        <div id="curve_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.6: Training Progress -->
+<!-- Slide 4.3.6a: Training Progress - Panda -->
+<section id="miro-training-progression-panda">
+    <h3>A panda mad scientist mixing sparkling chemicals</h3>
+    <div id="progression-panda"
+        style="width: 100%; height: 550px; display: flex; align-items: flex-start; justify-content: center; padding-top: 20px;">
+    </div>
+</section>
+
+<!-- Slide 4.3.6b: Training Progress - Tiger -->
+<section id="miro-training-progression-tiger">
+    <h3>A tiger wearing a tuxedo</h3>
+    <div id="progression-tiger"
+        style="width: 100%; height: 550px; display: flex; align-items: flex-start; justify-content: center; padding-top: 20px;">
+    </div>
+</section>
+
+<!-- Slide 4.3.7a: Pareto Optimality - Overview -->
+<section id="miro-radar-all">
+    <h3>Pareto Optimality: Overview</h3>
+    <div
+        style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px; width: 100%; height: 600px;">
+        <div id="radar_all_imagereward" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_hpsv2" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_aesthetic" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_sciscore" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_clip" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_vqa" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_pick" style="width: 100%; height: 100%;"></div>
+        <div id="radar_all_baseline" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.7b: Pareto Optimality - Aesthetic -->
+<section id="miro-radar-aesthetic">
+    <h3>Reward Hacking</h3>
+    <div style="display: flex; justify-content: center; align-items: center; height: 600px;">
+        <div id="radar_focus_aesthetic" style="width: 80%; height: 80%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.7c: Pareto Optimality - HPSv2 vs ImageReward -->
+<section id="miro-radar-compare">
+    <h3>Maximizing Both Rewards</h3>
+    <div class="grid-2" style="height: 600px;">
+        <div id="radar_focus_hpsv2" style="width: 100%; height: 100%;"></div>
+        <div id="radar_focus_imagereward" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.8: Synthetic Captions -->
+<section id="miro-synth-slide">
+    <h3>Leveraging Synthetic Captions</h3>
+    <div class="cols">
+        <div class="card">
+            <p>Using synthetic captions helps bridge the gap between raw data and desired output.</p>
+        </div>
+        <div class="grid-2" style="height: 500px;">
+            <div id="radar_synthetic_geneval" style="width: 100%; height: 100%;"></div>
+            <div id="radar_synthetic_aesthetic" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Slide 4.3.10: Test Time Scaling -->
+<section id="miro-tts-slide">
+    <h3>Test Time Scaling</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
+        <div id="tts_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.11a: Controlling Output Rewards - Random Walk Animation -->
+<section id="miro-controlling-rewards-animation">
+    <h3>Controlling Output Rewards</h3>
+    <p>User can tune the desired rewards at inference time.</p>
+    <div id="controllingRewardsAnimation" style="width: 100%; height: 500px; position: relative; margin: 0 auto;">
+    </div>
+</section>
+
+<!-- Slide 4.3.11b: Controlling Output Rewards - Images Per Reward -->
+<section id="miro-controlling-rewards-images">
+    <h3>Tuning Parameters to Maximize Specific Rewards</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; gap: 40px; height: 600px;">
+        <!-- Robots Meditating -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <h4 style="text-align: center; margin: 0 0 10px 0;">Robots Meditating</h4>
+            <div
+                style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; flex: 1;">
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/aesthetics.jpg"
+                        alt="Aesthetic" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">Aesthetic</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/clip.jpg" alt="CLIP"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">CLIP</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/hpsv2.jpg" alt="HPSv2"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">HPSv2</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/imagereward.jpg"
+                        alt="ImageReward" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">ImageReward</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/miro.jpg" alt="MIRO"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em; color: var(--accent, #ff9a5c);">MIRO</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/pickscore.jpg"
+                        alt="PickScore" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">PickScore</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/sciscore.jpg"
+                        alt="SciScore" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">SciScore</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/robots_meditating/vqa.jpg" alt="VQA"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">VQA</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rocket Wall -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <h4 style="text-align: center; margin: 0 0 10px 0;">Rocket Wall</h4>
+            <div
+                style="display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; flex: 1;">
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/aesthetic.jpg"
+                        alt="Aesthetic" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">Aesthetic</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/clip.jpg" alt="CLIP"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">CLIP</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/hpsv2.jpg" alt="HPSv2"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">HPSv2</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/imagereward.jpg"
+                        alt="ImageReward" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">ImageReward</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/miro.jpg" alt="MIRO"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em; color: var(--accent, #ff9a5c);">MIRO</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/pickscore.jpg"
+                        alt="PickScore" style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">PickScore</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/sciscore.jpg" alt="SciScore"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">SciScore</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/vqa.jpg" alt="VQA"
+                        style="width: 100%; height: auto; border-radius: 4px;">
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em;">VQA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Slide 4.3.12: Benchmarking -->
+<section id="miro-sota-slide">
+    <h3>State-of-the-Art Comparison</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
+        <div id="sota_geneval" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="sota_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="sota_params" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="sota_compute" class="plot-container" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<!-- Slide 4.3.13: Gallery -->
+<section data-background-image="assets/miro/quali_wall_miro.png" data-background-size="contain"
+    data-background-color="#000">
+</section>
+
+<!-- Dependencies -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script src="slides/js/miro_data.js"></script>
+<script src="slides/js/miro_training_curves.js"></script>
+<script src="slides/js/miro_tts.js"></script>
+<script src="slides/js/miro_radar.js"></script>
+<script src="slides/js/sota_comparison.js"></script>
+<script src="slides/js/miro_training_progression.js"></script>
+<script src="slides/js/controlling_rewards_animation.js"></script>
+
+<script>
+    // Initialization logic
+    if (window.Reveal) {
+        Reveal.on('ready', event => {
+            // Initial plot rendering
+            if (window.MIRO) {
+                if (window.MIRO.plotTraining) window.MIRO.plotTraining();
+                if (window.MIRO.plotTTS) window.MIRO.plotTTS();
+                if (window.MIRO.plotRadars) window.MIRO.plotRadars();
+                if (window.MIRO.plotRadarSynthetic) window.MIRO.plotRadarSynthetic();
+                if (window.MIRO.plotRadarSynthetic) window.MIRO.plotRadarSynthetic();
+                if (window.MIRO.plotSOTAComparison) window.MIRO.plotSOTAComparison();
+                if (window.MIRO.initTrainingProgression) window.MIRO.initTrainingProgression();
+            }
+
+            const currentSlide = event.currentSlide;
+            if (currentSlide.id === 'miro-training-progression-panda') {
+                const container = document.getElementById('progression-panda');
+                if (container && container.playAnimation) {
+                    setTimeout(() => container.playAnimation(), 500);
+                }
+            }
+            if (currentSlide.id === 'miro-training-progression-tiger') {
+                const container = document.getElementById('progression-tiger');
+                if (container && container.playAnimation) {
+                    setTimeout(() => container.playAnimation(), 500);
+                }
+            }
+        });
+
+        Reveal.on('slidechanged', event => {
+            const currentSlide = event.currentSlide;
+
+            if (currentSlide.id === 'miro-training-slide') {
+                if (window.MIRO && window.MIRO.plotTraining) {
+                    // Re-render to ensure correct sizing if needed
+                    window.MIRO.plotTraining();
+                    // Trigger animations
+                    ['curve_aesthetic', 'curve_imagereward', 'curve_pick', 'curve_hpsv2'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateTraining) el._animateTraining();
+                    });
+                }
+            }
+
+            if (currentSlide.id === 'miro-training-progression-panda') {
+                if (window.MIRO && window.MIRO.initTrainingProgression) {
+                    window.MIRO.initTrainingProgression();
+                }
+                // Trigger animation
+                const container = document.getElementById('progression-panda');
+                if (container && container.playAnimation) {
+                    setTimeout(() => container.playAnimation(), 100);
+                }
+            }
+
+            if (currentSlide.id === 'miro-training-progression-tiger') {
+                if (window.MIRO && window.MIRO.initTrainingProgression) {
+                    window.MIRO.initTrainingProgression();
+                }
+                // Trigger animation
+                const container = document.getElementById('progression-tiger');
+                if (container && container.playAnimation) {
+                    setTimeout(() => container.playAnimation(), 100);
+                }
+            }
+
+            if (currentSlide.id === 'miro-radar-all') {
+                if (window.MIRO && window.MIRO.plotRadars) {
+                    // Re-plot to ensure correct sizing
+                    window.MIRO.plotRadars();
+                    // Trigger animations for all grid items
+                    const models = ['imagereward', 'hpsv2', 'aesthetic', 'sciscore', 'clip', 'vqa', 'pick', 'baseline'];
+                    models.forEach(model => {
+                        const el = document.getElementById(`radar_all_${model}`);
+                        if (el && el._animateRadar) el._animateRadar();
+                    });
+                }
+            }
+
+            if (currentSlide.id === 'miro-radar-aesthetic') {
+                if (window.MIRO && window.MIRO.plotRadars) {
+                    // Re-plot to ensure correct sizing
+                    window.MIRO.plotRadars();
+                    const el = document.getElementById('radar_focus_aesthetic');
+                    if (el && el._animateRadar) el._animateRadar();
+                }
+            }
+
+            if (currentSlide.id === 'miro-radar-compare') {
+                if (window.MIRO && window.MIRO.plotRadars) {
+                    // Re-plot to ensure correct sizing
+                    window.MIRO.plotRadars();
+                    ['radar_focus_hpsv2', 'radar_focus_imagereward'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateRadar) el._animateRadar();
+                    });
+                }
+            }
+
+            if (currentSlide.id === 'miro-synth-slide') {
+                if (window.MIRO && window.MIRO.plotRadarSynthetic) {
+                    window.MIRO.plotRadarSynthetic();
+                    // Trigger animations
+                    ['radar_synthetic_geneval', 'radar_synthetic_aesthetic'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateRadar) el._animateRadar();
+                    });
+                }
+            }
+
+            if (currentSlide.id === 'miro-tts-slide') {
+                if (window.MIRO && window.MIRO.plotTTS) {
+                    window.MIRO.plotTTS();
+                    // Trigger animations
+                    ['tts_aesthetic', 'tts_imagereward', 'tts_pick', 'tts_hpsv2'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateTTS) el._animateTTS();
+                    });
+                }
+            }
+
+            if (currentSlide.id === 'miro-sota-slide') {
+                if (window.MIRO && window.MIRO.plotSOTAComparison) {
+                    window.MIRO.plotSOTAComparison();
+                    // Trigger animations
+                    ['sota_geneval', 'sota_imagereward', 'sota_params', 'sota_compute'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateBarplot) el._animateBarplot();
+                    });
+                }
+            }
+        });
+    }
+</script>

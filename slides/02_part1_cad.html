@@ -1,0 +1,214 @@
+<!-- Slide 4: Section Header -->
+<section>
+    <div class="fit-screen">
+        <h1 class="r-fit-text">Part I</h1>
+        <h2 class="text-highlight">Making the most out of text to image data</h2>
+        <p class="text-secondary" style="margin-top: 40px;">Focus: Handling noisy datasets and improving coherence.</p>
+    </div>
+</section>
+
+<!-- Slide 4.1.1: The Noise Problem -->
+<section>
+    <h3>Datasets are Noisy by Nature</h3>
+    <div class="grid-2">
+        <div class="card">
+            <ul>
+                <li class="fragment fade-in">Diffusion models are powerful and easy to condition.</li>
+                <li class="fragment fade-in" style="margin-top: 20px;"><strong>However:</strong> Aligned datasets are
+                    rare.</li>
+                <li class="fragment fade-in">Real-world data (e.g., web-scraped) contains significant <strong
+                        class="text-noise">annotation noise</strong>.</li>
+                <li class="fragment fade-in" style="margin-top: 20px;"><em>Result:</em> "Noise in annotations makes
+                    training harder."</li>
+            </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="fragment fade-in">
+                <img src="assets/cad/vancouver_trash.jpg" alt="Vancouver Trash"
+                    style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                <p style="font-size: 0.6em; color: var(--text-secondary);">"Vancouver could delay plastic straw..."
+                    (Irrelevant caption)</p>
+            </div>
+            <div class="fragment fade-in">
+                <img src="assets/cad/pinterest_backyard.jpg" alt="Pinterest Backyard"
+                    style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                <p style="font-size: 0.6em; color: var(--text-secondary);">"17 best Backyard images..." (Low quality
+                    caption)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.1.2: Current Solutions (Filtering) -->
+<section>
+    <h3>The Standard Approach: Filtering</h3>
+    <div class="card core">
+        <ul>
+            <li class="fragment fade-up">Common practice: Filter data based on a <strong>Coherence Score</strong>.</li>
+            <li class="fragment fade-up">Measures how well the label matches the data.</li>
+            <li class="fragment fade-up" style="margin-top: 20px;"><strong>Text-to-Image</strong>: Uses <span
+                    class="text-core">CLIPScore</span>.</li>
+            <li class="fragment fade-up"><strong>Class Conditional</strong>: We derive a synthetic score by resampling
+                with label noise (using label entropy).</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Slide 4.1.3: The Downside of Filtering -->
+<section>
+    <h3>Filtering Discards Useful Data</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 2fr;">
+        <div class="card highlight">
+            <p>Filtering removes "bad" data, but also reduces <strong class="text-noise">dataset size and
+                    diversity</strong>.</p>
+        </div>
+
+        <div class="r-stack" style="width: 100%; max-height: 60vh;">
+            <object data="assets/cad/cad_filtering_step1.svg" type="image/svg+xml" class="hero fragment fade-out"
+                data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+            <object data="assets/cad/cad_filtering_step2.svg" type="image/svg+xml" class="hero fragment current-visible"
+                data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+            <object data="assets/cad/cad_filtering_step3.svg" type="image/svg+xml" class="hero fragment"
+                data-fragment-index="1" style="width: 100%; height: 100%;"></object>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 4.1.4: Coherence Aware Diffusion (CAD) -->
+<section>
+    <h3>Coherence Aware Diffusion (CAD)</h3>
+    <div class="card core" style="margin-bottom: 40px;">
+        <ul>
+            <li class="fragment fade-in"><strong>Idea:</strong> Don't discard data. <strong>Condition</strong> on its
+                quality.</li>
+            <li class="fragment fade-in">Train the model with the coherence score as an input.</li>
+            <li class="fragment fade-in"><strong>Test Time:</strong> Prompt the model with <em>maximum coherence</em>.
+            </li>
+        </ul>
+    </div>
+    <div class="fragment card highlight text-center fade-in">
+        \[ L_\text{simple} = \mathbb{E}_{(X,y,c) \sim p_\text{data}, t \sim \mathcal{U}[0,1]}[\left\lVert \epsilon -
+        \epsilon_{\theta}(X_t, y, \textcolor{#4FD1C5}{c}, t)\right\rVert] \]
+    </div>
+</section>
+
+<!-- Slide 4.1.5: Unconditional Model for Free -->
+<section>
+    <h3>A Spectrum of Coherence</h3>
+    <p class="text-secondary">CAD learns a spectrum of quality. Low coherence $\approx$ Unconditional generation.</p>
+    <div class="grid-2">
+        <div class="fragment fade-in">
+            <object data="assets/cad/tsne_mixer.svg" type="image/svg+xml" alt="Embedding Space"
+                style="width: 100%; height: 100%;"></object>
+            <p style="font-size: 0.6em;">Embedding space visualization.</p>
+        </div>
+        <div class="fragment fade-in">
+            <object data="assets/cad/coherence_images_class_cond.svg" type="image/svg+xml"
+                alt="Varying Coherence Images" style="width: 100%; height: 100%;"></object>
+            <p style="font-size: 0.6em;">Generated images at varying coherence levels.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 4.1.6: Classifier Free Guidance (CFG) Recap -->
+<section>
+    <h3>Background: Classifier Free-Guidance</h3>
+    <p>Standard technique to boost adherence to the prompt.</p>
+    <div class="card text-center" style="padding: 40px;">
+        \[ \hat{\epsilon}_{\theta}(x_t, y) = \epsilon_{\theta}(x_t, y) +\omega(\epsilon_{\theta}(x_t, y) -
+        \epsilon_{\theta}(x_t, \emptyset)) \]
+    </div>
+</section>
+
+<!-- Slide 4.1.7: Coherence Aware CFG -->
+<section>
+    <h3>Coherence Aware CFG (CA-CFG)</h3>
+    <p>We can guide towards <em>high coherence</em> specifically.</p>
+    <div class="card highlight text-center" style="margin-bottom: 20px;">
+        \[ \hat{\epsilon}_{\theta}(x_t, y) = \epsilon_{\theta}(x_t, y, 1) +\omega(\epsilon_{\theta}(x_t, y, 1) -
+        \epsilon_{\theta}(x_t, y, 0)) \]
+    </div>
+    <img src="assets/cad/ca_cfg.jpg" alt="CA-CFG Diagram" style="height: 300px; margin: 0 auto; display: block;">
+</section>
+
+<!-- Slide 4.1.8: Architecture -->
+<section>
+    <h3>Text-to-Image Architecture: TextRIN</h3>
+    <img src="assets/cad/textrin.jpg" alt="TextRIN Architecture" class="hero">
+</section>
+
+<!-- Slide 4.1.9: Varying Coherence (Text) -->
+<section>
+    <h3>Controlling Quality via Coherence</h3>
+    <div class="grid-2">
+        <div class="card">
+            <p><strong>Top Prompt:</strong> "a raccoon wearing an astronaut suit..." (High complexity)</p>
+            <p><strong>Bottom Prompt:</strong> "An armchair in the shape of an avocado"</p>
+            <p class="text-core" style="margin-top: 20px;">Observation: Increasing coherence improves detail and prompt
+                fidelity.</p>
+        </div>
+        <img src="assets/cad/varying_coherence_text.jpg" alt="Varying Coherence Text">
+    </div>
+</section>
+
+<!-- Slide 4.1.10: Quantitative Results -->
+<section>
+    <h3>CAD Outperforms Filtering</h3>
+    <div class="grid-2">
+        <div>
+            <img src="assets/cad/clip_vs_fid.jpg" alt="CLIP vs FID">
+            <p style="font-size: 0.6em;">CLIPScore vs FID (Pareto frontier).</p>
+        </div>
+        <div>
+            <img src="assets/cad/user_study.jpg" alt="User Study">
+            <p style="font-size: 0.6em;">User study results preference.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.1.11: Model Efficiency -->
+<section>
+    <h3>Efficient & Compact</h3>
+    <div class="grid-3">
+        <div class="card core text-center">
+            <h1 class="text-core">332M</h1>
+            <p>Parameters</p>
+        </div>
+        <div class="card highlight text-center">
+            <h1 class="text-highlight">700k</h1>
+            <p>Steps</p>
+        </div>
+        <div class="card text-center">
+            <h1 class="text-secondary">20M</h1>
+            <p>Images</p>
+        </div>
+    </div>
+    <p class="text-center" style="margin-top: 40px; opacity: 0.8;">Only 20M images (CC12M + LA6+) vs typical billions.
+    </p>
+</section>
+
+<!-- Slide 4.1.12: Comparison -->
+<section>
+    <h3>Punching Above its Weight</h3>
+    <p>Outperforms much larger/expensive models on text understanding.</p>
+    <div class="card" style="height: 400px; display: flex; align-items: center; justify-content: center;">
+        <span class="text-secondary">[Radar Plot Placeholder]</span>
+    </div>
+</section>
+
+<!-- Slide 4.1.13: Qualitative Samples -->
+<section>
+    <h3>Qualitative Results</h3>
+    <div class="grid-3" style="gap: 20px;">
+        <img src="assets/cad/cad_quali_1.jpg" alt="Sample 1">
+        <img src="assets/cad/cad_quali_2.jpg" alt="Sample 2">
+        <img src="assets/cad/cad_quali_3.jpg" alt="Sample 3">
+    </div>
+</section>
+
+<!-- Slide 4.1.14: The Wall of Quality -->
+<section data-background-image="assets/cad/quali_wall_cad.jpg" data-background-size="contain"
+    data-background-color="#000">
+</section>

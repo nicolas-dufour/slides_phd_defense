@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Efficient Generative Models through conditioning - Nicolas Dufour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slides will be injected here by JavaScript -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const slides = [
+                "slides/01_intro.html",
+                "slides/01b_achievements.html",
+                "slides/01c_coauthors.html",
+                "slides/02_part1_cad.html",
+                "slides/03_part1_miro.html",
+                "slides/03_part1_miro_inference.html",
+                "slides/03_part1_miro_results.html",
+                "slides/04_part1_imagenet.html",
+                "slides/05_part2_geolocation.html",
+                "slides/06_conclusion.html"
+            ];
+
+            const slidesContainer = document.querySelector(".slides");
+
+            for (const url of slides) {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const html = await response.text();
+
+                    // Create a temporary container to parse the HTML
+                    const temp = document.createElement('div');
+                    temp.innerHTML = html;
+
+                    // Extract scripts before moving content
+                    const scripts = Array.from(temp.querySelectorAll('script'));
+
+                    // Append all sections found in the file
+                    const sections = temp.querySelectorAll('section');
+                    if (sections.length > 0) {
+                        sections.forEach(section => slidesContainer.appendChild(section));
+                    } else {
+                        // Fallback if no section tags found (e.g. just content)
+                        const section = document.createElement('section');
+                        section.innerHTML = temp.innerHTML; // Use remaining content
+                        slidesContainer.appendChild(section);
+                    }
+
+                    // Execute scripts sequentially AFTER appending content
+                    for (const script of scripts) {
+                        script.remove(); // Remove from the slide content to avoid clutter
+                        await new Promise((resolve, reject) => {
+                            const newScript = document.createElement('script');
+                            if (script.src) {
+                                newScript.src = script.src;
+                                newScript.onload = resolve;
+                                newScript.onerror = reject;
+                            } else {
+                                newScript.innerHTML = script.innerHTML;
+                                resolve();
+                            }
+                            document.body.appendChild(newScript);
+                        });
+                    }
+                } catch (e) {
+                    console.error(`Failed to load slide ${url}`, e);
+                }
+            }
+
+            // Initialize Reveal AFTER loading slides
+            Reveal.initialize({
+                hash: true,
+                slideNumber: true,
+                transition: 'slide', // Horizontal only
+                navigationMode: 'linear', // Linear navigation
+                width: 1920,
+                height: 1080, // Full HD
+                margin: 0.1,
+                minScale: 0.2,
+                maxScale: 2.0,
+                plugins: [RevealMath.KaTeX, RevealHighlight]
+            });
+        });
+    </script>
+</body>
+
+</html>
