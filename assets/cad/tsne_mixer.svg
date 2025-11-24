@@ -2613,4 +2613,107 @@
          id="path1294" />
     </g>
   </g>
+
+  
+
+  <script type="text/javascript">
+    <![CDATA[
+      (function() {
+        function init() {
+          var paths = document.getElementsByTagName('path');
+          var animatedPoints = [];
+          
+          for (var i = 0; i < paths.length; i++) {
+            var p = paths[i];
+            var style = p.getAttribute('style') || "";
+            
+            // Skip white elements (likely text/labels)
+            if (style.indexOf('#ffffff') !== -1) continue;
+            
+            // Skip elements that have neither fill nor stroke relevant for points
+            if (style.indexOf('fill:') === -1 && style.indexOf('stroke:') === -1) continue;
+
+            var opacity = 1.0;
+            
+            // Attempt to find fill-opacity
+            var fillMatch = style.match(/fill-opacity:([\d\.]+)/);
+            // Attempt to find stroke-opacity
+            var strokeMatch = style.match(/stroke-opacity:([\d\.]+)/);
+            
+            if (fillMatch) {
+                opacity = parseFloat(fillMatch[1]);
+            } else if (strokeMatch) {
+                // If no fill-opacity found (e.g. fill:none), try stroke-opacity
+                opacity = parseFloat(strokeMatch[1]);
+            }
+            
+            // If neither is found, opacity defaults to 1.0 (Coherence 1).
+            
+            // Check if it's a coherence=1 point (opacity ~ 1)
+            if (opacity > 0.99) {
+              p.style.opacity = "1";
+            } else {
+              // Prepare for animation
+              p.style.opacity = "0"; // Initially hidden
+              animatedPoints.push({
+                element: p,
+                opacity: opacity
+              });
+            }
+          }
+
+          // Sort by opacity descending (high coherence first)
+          animatedPoints.sort(function(a, b) {
+            return b.opacity - a.opacity;
+          });
+
+          function animate() {
+            // Reset
+            for (var i = 0; i < animatedPoints.length; i++) {
+              animatedPoints[i].element.style.opacity = "0";
+            }
+
+            var totalTime = 4000; 
+            var count = animatedPoints.length;
+            var startTime = null;
+
+            function frame(timestamp) {
+              if (!startTime) startTime = timestamp;
+              var elapsed = timestamp - startTime;
+              var progress = elapsed / totalTime;
+
+              if (progress > 1) progress = 1;
+
+              // Determine how many points to show
+              var pointsToShow = Math.floor(progress * count);
+              
+              // Show points
+              for (var i = 0; i < pointsToShow; i++) {
+                animatedPoints[i].element.style.opacity = "1";
+              }
+
+              if (progress < 1) {
+                requestAnimationFrame(frame);
+              } else {
+                // Done. Loop after delay.
+                setTimeout(animate, 2000);
+              }
+            }
+            
+            requestAnimationFrame(frame);
+          }
+
+          // Start animation after a short delay
+          setTimeout(animate, 1000);
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
+        }
+      })();
+    ]]>
+  </script>
+
 </svg>
