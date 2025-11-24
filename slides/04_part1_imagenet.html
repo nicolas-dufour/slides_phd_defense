@@ -6,7 +6,6 @@
             <ul>
                 <li class="fragment fade-in">We improved quality (CAD) and alignment (MIRO).</li>
                 <li class="fragment fade-in"><strong>Remaining Issue:</strong> Data Availability.</li>
-                <li class="fragment fade-in">Huge datasets are often private, decaying, or contain NSFW content.</li>
                 <li class="fragment fade-in text-highlight" style="margin-top: 20px;"><strong>Question:</strong> What if
                     we
                     don't have massive web-scale data?</li>
@@ -44,18 +43,20 @@
         <p><strong>Proposal:</strong> Use ImageNet. Everyone has it. It's clean(er).</p>
         <p><strong>Challenge:</strong> It's small and class-labeled, not captioned.</p>
     </div>
-    <div class="grid-3" style="margin-top: 40px; align-items: center;">
-        <div class="card highlight fragment fade-right text-center">
-            <h4>1. Recaptioning</h4>
-            <p>Using VLMs</p>
+    <div class="grid-2" style="margin-top: 40px; align-items: stretch;">
+        <div class="card fragment fade-up text-center" style="padding: 2.5rem;">
+            <div style="font-size: 4em; margin-bottom: 0.5rem; filter: drop-shadow(0 0 15px rgba(79, 209, 197, 0.2));">
+                📝</div>
+            <h4 class="text-core">1. Recaptioning</h4>
+            <p style="font-size: 1.1em; line-height: 1.4;">Using <strong class="text-highlight">VLMs</strong> for very
+                long and detailed captions.</p>
         </div>
-        <div class="card highlight fragment fade-right text-center">
-            <h4>2. Regularization</h4>
-            <p>Prevent Overfitting</p>
-        </div>
-        <div class="card highlight fragment fade-right text-center">
-            <h4>3. Augmentation</h4>
-            <p>CutMix</p>
+        <div class="card fragment fade-up text-center" style="padding: 2.5rem; transition-delay: 0.2s;">
+            <div style="font-size: 4em; margin-bottom: 0.5rem; filter: drop-shadow(0 0 15px rgba(246, 173, 85, 0.2));">
+                ✂️</div>
+            <h4 class="text-core">2. Regularization</h4>
+            <p style="font-size: 1.1em; line-height: 1.4;">Using <strong class="text-highlight">CutMix</strong> to
+                prevent overfitting and boost composition.</p>
         </div>
     </div>
 </section>
@@ -64,13 +65,96 @@
 <section>
     <h3>Small Data, Big Results</h3>
     <p>Can reach performance comparable to models trained on much larger datasets.</p>
-    <img src="assets/t2i_imagenet/imagenet_perf.jpg" alt="ImageNet Performance" class="hero">
+    <div class="grid-2" style="margin-top: 20px;">
+        <div style="height: 450px; display: flex; flex-direction: column;">
+            <div id="bubble_plot_geneval" style="flex: 1; width: 100%;"></div>
+        </div>
+        <div style="height: 450px; display: flex; flex-direction: column;">
+            <div id="bubble_plot_dpg" style="flex: 1; width: 100%;"></div>
+        </div>
+    </div>
+    <span class="fragment" id="show-ours-fragment"></span>
+    <script src="slides/js/imagenet_bubbles.js"></script>
 </section>
 
 <!-- Slide 4.4.4: Qualitative Comparison -->
 <section>
     <h3>ImageNet T2I Samples</h3>
-    <img src="assets/t2i_imagenet/quali_comp.jpg" alt="Qualitative Comparison" class="hero">
+    <div style="display: flex; flex-direction: column; gap: 20px; font-size: 0.6em;">
+        <!-- Header Row -->
+        <div
+            style="display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-weight: bold; font-size: 1.2em; margin-bottom: 10px;">
+            <div>Ours</div>
+            <div>SDXL</div>
+            <div>Pixart-&alpha;</div>
+            <div>SD3-medium</div>
+        </div>
+
+        <!-- Row 1 -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/ours/000018.jpg"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/sdxl/000018.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/pixart/000018.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/sd3m/000018.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+        </div>
+        <div style="text-align: center; font-family: monospace; margin-top: -10px; margin-bottom: 10px;">
+            A harsh winter landscape with mountains, a river, and forest, where a lone man walks through deep snow
+            beneath birds flying
+        </div>
+
+        <!-- Row 2 -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/ours/000040.jpg"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/sdxl/000040.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/pixart/000040.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+            <img src="assets/t2i_imagenet/laion_pop_vs_sota/sd3m/000040.png"
+                style="width: 100%; border-radius: 4px; object-fit: cover; aspect-ratio: 1;">
+        </div>
+        <div style="text-align: center; font-family: monospace; margin-top: -10px;">
+            Plants, flowers, trees being mixed in a bowl
+        </div>
+    </div>
+</section>
+
+<!-- Slide 4.4.4b: Generalization -->
+<section>
+    <h3>Generalization Capabilities</h3>
+    <p class="text-sm" style="font-size: 0.8em; margin-bottom: 20px;">Our model generates concepts not present in
+        ImageNet (collected in 2009) and complex compositions.</p>
+    <div
+        style="display: flex; flex-direction: row; gap: 15px; align-items: flex-start; justify-content: center; width: 100%;">
+        <div class="card" style="padding: 10px; margin: 0; display: flex; flex-direction: column; flex: 1;">
+            <img src="assets/t2i_imagenet/generalisation/penguin_painting.png" alt="Penguin Painting"
+                style="width: 100%; height: auto; border-radius: 5px;">
+            <p style="font-size: 0.4em; margin-top: 8px; text-align: left; line-height: 1.2;">A penguin stands in a
+                small art studio holding a paintbrush dipped in blue paint, working on a canvas mounted.</p>
+        </div>
+        <div class="card" style="padding: 10px; margin: 0; display: flex; flex-direction: column; flex: 1;">
+            <img src="assets/t2i_imagenet/generalisation/robot.png" alt="Robot Watering Plants"
+                style="width: 100%; height: auto; border-radius: 5px;">
+            <p style="font-size: 0.4em; margin-top: 8px; text-align: left; line-height: 1.2;">A tall robot with
+                matte black armor and green chest panel, pours water over exotic plants</p>
+        </div>
+        <div class="card" style="padding: 10px; margin: 0; display: flex; flex-direction: column; flex: 1;">
+            <img src="assets/t2i_imagenet/generalisation/ipad.png" alt="iPad Pro"
+                style="width: 100%; height: auto; border-radius: 5px;">
+            <p style="font-size: 0.4em; margin-top: 8px; text-align: left; line-height: 1.2;">An iPad Pro rests on a
+                rustic wooden table. The tablet is positioned at a slight angle.</p>
+        </div>
+        <div class="card" style="padding: 10px; margin: 0; display: flex; flex-direction: column; flex: 1;">
+            <img src="assets/t2i_imagenet/generalisation/phoenix.png" alt="Phoenix"
+                style="width: 100%; height: auto; border-radius: 5px;">
+            <p style="font-size: 0.4em; margin-top: 8px; text-align: left; line-height: 1.2;">A red phoenix flies
+                high above a misty forest. Fire bursts from its mouth, igniting a faint glow on the treetops below.</p>
+        </div>
+    </div>
 </section>
 
 <!-- Slide 4.4.5: Gallery -->

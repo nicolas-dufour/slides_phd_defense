@@ -234,30 +234,492 @@
 <!-- Slide 4.1.9: Varying Coherence (Text) -->
 <section>
     <h3>Controlling Quality via Coherence</h3>
-    <div class="grid-2">
-        <div class="card">
-            <p><strong>Top Prompt:</strong> "a raccoon wearing an astronaut suit..." (High complexity)</p>
-            <p><strong>Bottom Prompt:</strong> "An armchair in the shape of an avocado"</p>
-            <p class="text-core" style="margin-top: 20px;">Observation: Increasing coherence improves detail and prompt
-                fidelity.</p>
+
+    <!-- Image Rows Container -->
+    <div
+        style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; width: 75%; margin-left: auto; margin-right: auto;">
+
+        <!-- Row 1: Space Raccoon -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+            <div class="fragment fade-in" data-fragment-index="0">
+                <img src="assets/cad/varying_coherence_text/space_racoon/0.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="1">
+                <img src="assets/cad/varying_coherence_text/space_racoon/1.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="2">
+                <img src="assets/cad/varying_coherence_text/space_racoon/2.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="3">
+                <img src="assets/cad/varying_coherence_text/space_racoon/3.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="4">
+                <img src="assets/cad/varying_coherence_text/space_racoon/4.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
         </div>
-        <img src="assets/cad/varying_coherence_text.jpg" alt="Varying Coherence Text">
+
+        <!-- Row 2: Avocado Chair -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+            <div class="fragment fade-in" data-fragment-index="0">
+                <img src="assets/cad/varying_coherence_text/avocado_chair/0.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="1">
+                <img src="assets/cad/varying_coherence_text/avocado_chair/1.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="2">
+                <img src="assets/cad/varying_coherence_text/avocado_chair/2.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="3">
+                <img src="assets/cad/varying_coherence_text/avocado_chair/3.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+            <div class="fragment fade-in" data-fragment-index="4">
+                <img src="assets/cad/varying_coherence_text/avocado_chair/4.png"
+                    style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Coherence Progress Bar -->
+    <div style="position: relative; padding: 0 40px; margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 0.85em; color: var(--text-secondary); white-space: nowrap;">Low Coherence (0)</span>
+            <div style="flex: 1; position: relative; height: 8px; background: var(--bg-secondary); border-radius: 4px;">
+                <!-- Progress steps -->
+                <div class="fragment" data-fragment-index="0"
+                    style="position: absolute; left: 0; top: 0; width: 5%; height: 100%; background: linear-gradient(to right, #EF4444, #EF4444); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="1"
+                    style="position: absolute; left: 0; top: 0; width: 25%; height: 100%; background: linear-gradient(to right, #EF4444, #F97316); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="2"
+                    style="position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: linear-gradient(to right, #EF4444, #F97316, #F59E0B); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="3"
+                    style="position: absolute; left: 0; top: 0; width: 75%; height: 100%; background: linear-gradient(to right, #EF4444, #F97316, #F59E0B, #84CC16); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="4"
+                    style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(to right, #EF4444, #F97316, #F59E0B, #84CC16, #4FD1C5); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+            </div>
+            <span style="font-size: 0.85em; color: #4FD1C5; white-space: nowrap;">High Coherence (1)</span>
+        </div>
+    </div>
+
+    <div class="r-stack" style="width: 100%;">
+        <!-- Prompts and Observation -->
+        <div class="card fragment fade-out" data-fragment-index="6" style="text-align: center; width: 100%;">
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; font-size: 0.8em;">
+                <p><strong>Top:</strong> "a raccoon wearing an astronaut suit..."</p>
+                <p><strong>Bottom:</strong> "An armchair in the shape of an avocado"</p>
+            </div>
+            <div class="fragment fade-in" data-fragment-index="5">
+                <p class="text-core">Observation: Increasing coherence improves detail and prompt fidelity.</p>
+            </div>
+        </div>
+
+        <!-- Explanation Boxes -->
+        <div class="grid-3" style="margin-top: 0; gap: 15px; width: 100%;">
+            <div class="card fragment fade-in" data-fragment-index="6"
+                style="padding: 15px; text-align: left; border-top: 4px solid var(--text-highlight);">
+                <h4 style="font-size: 0.7em; margin-bottom: 10px; color: var(--text-highlight);">No True Unconditional
+                </h4>
+                <p style="font-size: 0.55em; line-height: 1.4; color: var(--text-secondary);">In The wild Training data
+                    is rarely
+                    truly
+                    unconditional. It's usually weakly conditioned.</p>
+            </div>
+            <div class="card fragment fade-in" data-fragment-index="7"
+                style="padding: 15px; text-align: left; border-top: 4px solid var(--text-highlight);">
+                <h4 style="font-size: 0.7em; margin-bottom: 10px; color: var(--text-highlight);">It Doesn't Matter</h4>
+                <p style="font-size: 0.55em; line-height: 1.4; color: var(--text-secondary);">We only need a degraded
+                    distribution to guide away from, not a perfect unconditional prior.</p>
+            </div>
+            <div class="card fragment fade-in" data-fragment-index="8"
+                style="padding: 15px; text-align: left; border-top: 4px solid var(--text-highlight);">
+                <h4 style="font-size: 0.7em; margin-bottom: 10px; color: var(--text-highlight);">Evidence</h4>
+                <p style="font-size: 0.55em; line-height: 1.4; color: var(--text-secondary);"><em>"Guiding a Diffusion
+                        Model
+                        with a Bad Version of Itself"</em><br>Karras et al., NeurIPS 2024</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Slide 4.1.10: Quantitative Results -->
-<section>
+<section id="cad-results">
     <h3>CAD Outperforms Filtering</h3>
     <div class="grid-2">
-        <div>
-            <img src="assets/cad/clip_vs_fid.jpg" alt="CLIP vs FID">
+        <div style="height: 800px; display: flex; flex-direction: column;">
+            <div id="clip_fid_plot" style="flex: 1; width: 100%;"></div>
             <p style="font-size: 0.6em;">CLIPScore vs FID (Pareto frontier).</p>
         </div>
-        <div>
-            <img src="assets/cad/user_study.jpg" alt="User Study">
+        <div style="height: 800px; display: flex; flex-direction: column;">
+            <div id="user_study_plot" style="flex: 1; width: 100%;"></div>
             <p style="font-size: 0.6em;">User study results preference.</p>
         </div>
     </div>
+    <script>
+        (function () {
+            // Data for CLIP vs FID
+            const clipFidData = {
+                "CAD": [
+                    { "clip": 23.8, "fid": 106.54 }, { "clip": 25.03, "fid": 86.53 }, { "clip": 25.57, "fid": 78.72 },
+                    { "clip": 25.92, "fid": 72.48 }, { "clip": 26.06, "fid": 70.28 }, { "clip": 26.14, "fid": 69.51 },
+                    { "clip": 26.16, "fid": 69.44 }, { "clip": 26.03, "fid": 73.3 }
+                ],
+                "Baseline": [
+                    { "clip": 22.02, "fid": 140.48 }, { "clip": 23.79, "fid": 119.67 }, { "clip": 24.69, "fid": 107.9 },
+                    { "clip": 25.48, "fid": 97.34 }, { "clip": 25.78, "fid": 93.58 }, { "clip": 25.96, "fid": 91.86 },
+                    { "clip": 26.11, "fid": 92.76 }, { "clip": 26.11, "fid": 99.11 }
+                ],
+                "Filtered": [
+                    { "clip": 22.82, "fid": 127.26 }, { "clip": 24.46, "fid": 106.6 }, { "clip": 25.28, "fid": 96.49 },
+                    { "clip": 25.98, "fid": 88.36 }, { "clip": 26.3, "fid": 85.95 }, { "clip": 26.52, "fid": 85.78 },
+                    { "clip": 26.6, "fid": 89.26 }, { "clip": 26.41, "fid": 101.77 }
+                ],
+                "Weighted": [
+                    { "clip": 22.26, "fid": 135.21 }, { "clip": 23.82, "fid": 113.95 }, { "clip": 24.54, "fid": 105.05 },
+                    { "clip": 25.15, "fid": 98.33 }, { "clip": 25.44, "fid": 97.93 }, { "clip": 25.57, "fid": 98.85 },
+                    { "clip": 25.62, "fid": 102.31 }, { "clip": 25.43, "fid": 110.0 }
+                ]
+            };
+
+            // Data for User Study
+            // Structure: Group (Metric), Subgroup (Method compared against CAD), Values [CAD, Competitor]
+            const userStudyData = [
+                {
+                    metric: "Image quality",
+                    comparisons: [
+                        { method: "Baseline", values: { CAD: 0.93, Competitor: 0.07 } },
+                        { method: "Filtered", values: { CAD: 0.94, Competitor: 0.06 } },
+                        { method: "Weighted", values: { CAD: 0.87, Competitor: 0.13 } }
+                    ]
+                },
+                {
+                    metric: "Text coherence",
+                    comparisons: [
+                        { method: "Baseline", values: { CAD: 0.81, Competitor: 0.19 } },
+                        { method: "Filtered", values: { CAD: 0.88, Competitor: 0.12 } },
+                        { method: "Weighted", values: { CAD: 0.65, Competitor: 0.35 } }
+                    ]
+                }
+            ];
+
+            const colors = {
+                "CAD": "#8dd3c7",
+                "Baseline": "#bebada",
+                "Filtered": "#fb8072",
+                "Weighted": "#80b1d3"
+            };
+
+            function drawClipFidChart() {
+                const container = d3.select("#clip_fid_plot");
+                container.html("");
+
+                const width = container.node().clientWidth;
+                const height = container.node().clientHeight;
+                const margin = { top: 20, right: 150, bottom: 70, left: 80 }; // Increased margins
+                const innerWidth = width - margin.left - margin.right;
+                const innerHeight = height - margin.top - margin.bottom;
+
+                const svg = container.append("svg")
+                    .attr("width", width)
+                    .attr("height", height)
+                    .append("g")
+                    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+                // Scales
+                const x = d3.scaleLinear()
+                    .domain([21, 27]) // Slightly wider than data
+                    .range([0, innerWidth]);
+
+                const y = d3.scaleLinear()
+                    .domain([60, 150])
+                    .range([innerHeight, 0]);
+
+                // Axes
+                svg.append("g")
+                    .attr("transform", `translate(0,${innerHeight})`)
+                    .call(d3.axisBottom(x).ticks(5))
+                    .attr("font-size", "20px") // Increased font size
+                    .attr("color", "#fff");
+
+                svg.append("text")
+                    .attr("text-anchor", "middle")
+                    .attr("x", innerWidth / 2)
+                    .attr("y", innerHeight + 60) // Adjusted position
+                    .attr("fill", "#fff")
+                    .style("font-size", "24px") // Increased font size
+                    .text("CLIPScore");
+
+                svg.append("g")
+                    .call(d3.axisLeft(y).ticks(5))
+                    .attr("font-size", "20px") // Increased font size
+                    .attr("color", "#fff");
+
+                svg.append("text")
+                    .attr("text-anchor", "middle")
+                    .attr("transform", "rotate(-90)")
+                    .attr("y", -60) // Adjusted position
+                    .attr("x", -innerHeight / 2)
+                    .attr("fill", "#fff")
+                    .style("font-size", "24px") // Increased font size
+                    .text("FID (Lower is Better)");
+
+                // Line generator
+                const line = d3.line()
+                    .x(d => x(d.clip))
+                    .y(d => y(d.fid))
+                    .curve(d3.curveMonotoneX); // Use curve to smooth
+
+                // Draw lines
+                Object.keys(clipFidData).forEach((key, index) => {
+                    const path = svg.append("path")
+                        .datum(clipFidData[key])
+                        .attr("fill", "none")
+                        .attr("stroke", colors[key])
+                        .attr("stroke-width", 5) // Increased stroke width
+                        .attr("d", line);
+
+                    const totalLength = path.node().getTotalLength();
+
+                    path.attr("stroke-dasharray", totalLength + " " + totalLength)
+                        .attr("stroke-dashoffset", totalLength)
+                        .transition()
+                        .duration(2000)
+                        .delay(index * 500) // Stagger animations
+                        .ease(d3.easeLinear)
+                        .attr("stroke-dashoffset", 0);
+
+                    // Add arrow at the end of the line
+                    const lastPoint = clipFidData[key][clipFidData[key].length - 1];
+                    const secondLastPoint = clipFidData[key][clipFidData[key].length - 2];
+
+                    // Calculate angle for arrow
+                    const angle = Math.atan2(y(lastPoint.fid) - y(secondLastPoint.fid), x(lastPoint.clip) - x(secondLastPoint.clip)) * 180 / Math.PI;
+
+                    // Arrow marker
+                    svg.append("path")
+                        .attr("d", "M0,0 L-10,-5 L-10,5 Z")
+                        .attr("fill", colors[key])
+                        .attr("transform", `translate(${x(lastPoint.clip)},${y(lastPoint.fid)}) rotate(${angle})`)
+                        .style("opacity", 0)
+                        .transition()
+                        .delay(index * 500 + 2000)
+                        .style("opacity", 1);
+
+                    // Add circles for data points
+                    svg.selectAll(".point-" + key)
+                        .data(clipFidData[key])
+                        .enter()
+                        .append("circle")
+                        .attr("cx", d => x(d.clip))
+                        .attr("cy", d => y(d.fid))
+                        .attr("r", 4)
+                        .attr("fill", colors[key])
+                        .style("opacity", 0)
+                        .transition()
+                        .delay(index * 500 + 2000)
+                        .style("opacity", 1);
+
+                    // Add legend at the end of the line
+                    // Adjust baseline position to avoid collision
+                    let dy = 0;
+                    if (key === "Baseline") dy = -20;
+                    if (key === "Filtered") dy = -5;
+
+                    let dx = 10;
+                    if (key === "Baseline") dx = -50;
+
+                    svg.append("text")
+                        .attr("x", x(lastPoint.clip) + dx)
+                        .attr("y", y(lastPoint.fid) + dy)
+                        .attr("fill", colors[key])
+                        .attr("alignment-baseline", "middle")
+                        .attr("font-size", "20px") // Increased font size
+                        .attr("font-weight", "bold")
+                        .style("opacity", 0)
+                        .text(key)
+                        .transition()
+                        .delay(index * 500 + 2000)
+                        .style("opacity", 1);
+                });
+            }
+
+            function drawUserStudyChart() {
+                const container = d3.select("#user_study_plot");
+                container.html("");
+
+                const width = container.node().clientWidth;
+                const height = container.node().clientHeight;
+                const margin = { top: 50, right: 50, bottom: 100, left: 80 };
+                const innerWidth = width - margin.left - margin.right;
+                const innerHeight = height - margin.top - margin.bottom;
+
+                const svg = container.append("svg")
+                    .attr("width", width)
+                    .attr("height", height)
+                    .append("g")
+                    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+                // Scales
+                const x0 = d3.scaleBand()
+                    .domain(userStudyData.map(d => d.metric))
+                    .range([0, innerWidth])
+                    .padding(0.2);
+
+                const x1 = d3.scaleBand()
+                    .domain(["Baseline", "Filtered", "Weighted"])
+                    .range([0, x0.bandwidth()])
+                    .padding(0.1);
+
+                const y = d3.scaleLinear()
+                    .domain([0, 1])
+                    .range([innerHeight, 0]);
+
+                // Axes
+                svg.append("g")
+                    .attr("transform", `translate(0,${innerHeight})`)
+                    .call(d3.axisBottom(x0))
+                    .attr("font-size", "24px")
+                    .attr("color", "#fff")
+                    .selectAll("text")
+                    .attr("dy", "1em");
+
+                svg.append("g")
+                    .call(d3.axisLeft(y).ticks(5))
+                    .attr("font-size", "20px")
+                    .attr("color", "#fff");
+
+                svg.append("text")
+                    .attr("text-anchor", "middle")
+                    .attr("transform", "rotate(-90)")
+                    .attr("y", -60)
+                    .attr("x", -innerHeight / 2)
+                    .attr("fill", "#fff")
+                    .style("font-size", "24px")
+                    .text("User Preference");
+
+                // Draw Legend (Custom placement to match slide style)
+                // Placing it roughly in center bottom or where there is space
+                // Actually let's put it inside the plot area or below
+                const legendData = ["CAD", "Baseline", "Filtered", "Weighted"];
+                const legend = svg.append("g")
+                    .attr("transform", `translate(${innerWidth / 2 - 150}, ${innerHeight + 60})`);
+
+                // This might overlap with X axis. Let's put it on top right or inside.
+                // Given the stacked nature, maybe top right? 
+                // But wait, the X axis is big categories.
+                // Let's verify space. We have 3 bars per category.
+
+                // Draw Bars
+                const groups = svg.selectAll(".group")
+                    .data(userStudyData)
+                    .enter().append("g")
+                    .attr("transform", d => `translate(${x0(d.metric)},0)`);
+
+                groups.selectAll(".bar-group")
+                    .data(d => d.comparisons)
+                    .enter().append("g")
+                    .attr("transform", d => `translate(${x1(d.method)},0)`)
+                    .each(function (d, i) {
+                        const g = d3.select(this);
+
+                        // Bottom bar (CAD)
+                        g.append("rect")
+                            .attr("x", 0)
+                            .attr("y", innerHeight) // Start from bottom
+                            .attr("width", x1.bandwidth())
+                            .attr("height", 0)
+                            .attr("fill", colors["CAD"])
+                            .transition()
+                            .duration(1000)
+                            .delay(i * 200)
+                            .attr("y", y(d.values.CAD))
+                            .attr("height", innerHeight - y(d.values.CAD));
+
+                        // Top bar (Competitor)
+                        g.append("rect")
+                            .attr("x", 0)
+                            .attr("y", y(d.values.CAD)) // Start from top of CAD
+                            .attr("width", x1.bandwidth())
+                            .attr("height", 0)
+                            .attr("fill", colors[d.method])
+                            .transition()
+                            .duration(1000)
+                            .delay(i * 200 + 500)
+                            .attr("y", y(1.0)) // Top of stack (which is 1.0) minus height
+                            // Wait, SVG coords: y(1.0) is 0.
+                            // y(d.values.CAD) is top of CAD bar.
+                            // We want to draw from y(d.values.CAD) upwards? No, upwards is decreasing Y.
+                            // Height is y(d.values.CAD) - y(1.0) because d.values.CAD + d.values.Competitor = 1.0
+                            // Wait, the competitor value is d.values.Competitor.
+                            // Stack top is y(d.values.CAD + d.values.Competitor) = y(1.0) = 0.
+                            // Stack bottom is y(d.values.CAD).
+                            // So rect y should be y(1.0) = 0 (if full) or y(d.values.CAD + d.values.Competitor).
+                            // And height is y(d.values.CAD) - y(d.values.CAD + d.values.Competitor).
+
+                            .attr("y", y(d.values.CAD + d.values.Competitor))
+                            .attr("height", y(d.values.CAD) - y(d.values.CAD + d.values.Competitor));
+
+                        // Note: The logic above assumes exact sum to 1.0. 
+                        // If data doesn't sum to exactly 1.0 due to rounding, we should rely on values.
+                    });
+
+                // Add Legend manually since it's not standard D3 legend
+                // Placing it below the chart, centered
+                const itemWidth = 120; // Width allocated per item
+                const totalLegendWidth = legendData.length * itemWidth;
+                const legendStartX = (innerWidth - totalLegendWidth) / 2;
+
+                const legendG = svg.append("g")
+                    .attr("transform", `translate(${legendStartX}, ${innerHeight + 80})`);
+
+                legendData.forEach((key, i) => {
+                    const lg = legendG.append("g")
+                        .attr("transform", `translate(${i * itemWidth}, 0)`);
+
+                    lg.append("rect")
+                        .attr("width", 15)
+                        .attr("height", 15)
+                        .attr("fill", colors[key]);
+
+                    lg.append("text")
+                        .attr("x", 25)
+                        .attr("y", 13)
+                        .attr("fill", "#fff")
+                        .style("font-size", "18px")
+                        .text(key);
+                });
+            }
+
+            if (window.Reveal) {
+                Reveal.on('slidechanged', event => {
+                    if (event.currentSlide.id === 'cad-results') {
+                        drawClipFidChart();
+                        drawUserStudyChart();
+                    }
+                });
+                Reveal.on('ready', event => {
+                    if (event.currentSlide.id === 'cad-results') {
+                        drawClipFidChart();
+                        drawUserStudyChart();
+                    }
+                });
+            }
+        })();
+    </script>
 </section>
 
 <!-- Slide 4.1.11: Model Efficiency -->
@@ -283,21 +745,111 @@
 </section>
 
 <!-- Slide 4.1.12: Comparison -->
-<section>
+<section id="cad-radar-comparison">
     <h3>Punching Above its Weight</h3>
     <p>Outperforms much larger/expensive models on text understanding.</p>
-    <div class="card" style="height: 400px; display: flex; align-items: center; justify-content: center;">
-        <span class="text-secondary">[Radar Plot Placeholder]</span>
+    <div class="card" style="height: 750px; display: flex; flex-direction: column; gap: 5px; padding: 10px;">
+        <!-- Row 1: 3 plots -->
+        <div style="display: flex; flex: 1; gap: 5px;">
+            <div id="cad_radar_sdv15" style="flex: 1;"></div>
+            <div id="cad_radar_pixartalpha" style="flex: 1;"></div>
+            <div id="cad_radar_sdv21" style="flex: 1;"></div>
+        </div>
+        <!-- Row 2: 2 plots -->
+        <div style="display: flex; flex: 1; gap: 5px; justify-content: center;">
+            <div id="cad_radar_dalle2" style="flex: 0 0 33%;"></div>
+            <div id="cad_radar_sdxl" style="flex: 0 0 33%;"></div>
+        </div>
     </div>
+    <script src="slides/js/cad_radar.js"></script>
+    <script>
+        if (window.Reveal) {
+            function initCadRadars() {
+                if (window.CAD && window.CAD.plotRadars) {
+                    window.CAD.plotRadars();
+                }
+            }
+            Reveal.on('slidechanged', event => {
+                if (event.currentSlide.id === 'cad-radar-comparison') {
+                    initCadRadars();
+                }
+            });
+            Reveal.on('ready', event => {
+                if (event.currentSlide.id === 'cad-radar-comparison') {
+                    initCadRadars();
+                }
+            });
+        }
+    </script>
+</section>
+
+<!-- Slide 4.1.13: Efficiency Comparison -->
+<section id="cad-efficiency">
+    <h3>Efficiency Comparison</h3>
+    <p>Performance at a fraction of the cost.</p>
+    <div class="card"
+        style="height: 600px; display: flex; align-items: center; justify-content: center; padding: 20px;">
+        <div id="cad_efficiency_chart" style="width: 100%; height: 100%;"></div>
+    </div>
+    <div class="fragment fade-in" style="margin-top: 20px; font-size: 0.8em; color: var(--text-highlight);">
+        CAD is <strong>10x smaller</strong> than SDXL and trained on <strong>50x less data</strong>.
+    </div>
+    <script src="slides/js/cad_efficiency.js"></script>
+    <script>
+        if (window.Reveal) {
+            function initCadEfficiency() {
+                if (window.CAD && window.CAD.plotEfficiency) {
+                    window.CAD.plotEfficiency();
+                }
+            }
+            Reveal.on('slidechanged', event => {
+                if (event.currentSlide.id === 'cad-efficiency') {
+                    initCadEfficiency();
+                }
+            });
+            Reveal.on('ready', event => {
+                if (event.currentSlide.id === 'cad-efficiency') {
+                    initCadEfficiency();
+                }
+            });
+        }
+    </script>
 </section>
 
 <!-- Slide 4.1.13: Qualitative Samples -->
 <section>
     <h3>Qualitative Results</h3>
-    <div class="grid-3" style="gap: 20px;">
-        <img src="assets/cad/cad_quali_1.jpg" alt="Sample 1">
-        <img src="assets/cad/cad_quali_2.jpg" alt="Sample 2">
-        <img src="assets/cad/cad_quali_3.jpg" alt="Sample 3">
+    <div class="grid-3" style="gap: 20px; align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <img src="assets/cad/cad_quali_1.jpg" alt="Sample 1">
+            <p style="font-size: 0.5em; text-align: left; line-height: 1.4; margin: 0;">
+                portrait photo of a <strong style="color: var(--accent-core);">asia</strong> old <strong
+                    style="color: var(--accent-core);">warrior chief</strong> tribal panther make up blue on red side
+                profile looking away serious eyes 50mm portrait photography hard rim lighting photography
+            </p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <img src="assets/cad/cad_quali_2.jpg" alt="Sample 2">
+            <p style="font-size: 0.5em; text-align: left; line-height: 1.4; margin: 0;">
+                <strong style="color: var(--accent-core);">Pirate ship</strong> trapped in a <strong
+                    style="color: var(--accent-core);">cosmic maelstrom nebula</strong> rendered in cosmic beach
+                whirlpool engine volumetric lighting spectacular ambient <span
+                    style="text-decoration: underline; text-decoration-color: var(--accent-highlight); text-decoration-thickness: 2px;">lights
+                    light</span> pollution cinematic atmosphere art <span
+                    style="text-decoration: underline; text-decoration-color: var(--accent-noise); text-decoration-thickness: 2px;">nouveau</span>
+                style illustration art artwork by <span
+                    style="text-decoration: underline; text-decoration-color: var(--accent-noise); text-decoration-thickness: 2px;">SenseiJaye</span>
+                intricate detail.
+            </p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <img src="assets/cad/cad_quali_3.jpg" alt="Sample 3">
+            <p style="font-size: 0.5em; text-align: left; line-height: 1.4; margin: 0;">
+                <span
+                    style="text-decoration: underline; text-decoration-color: var(--accent-highlight); text-decoration-thickness: 2px;">an</span>
+                oil painting of rain at a <strong style="color: var(--accent-core);">traditional Chinese town</strong>
+            </p>
+        </div>
     </div>
 </section>
 
