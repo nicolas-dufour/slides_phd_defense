@@ -120,23 +120,115 @@
         \[ \hat{\epsilon}_{\theta}(x_t, y) = \epsilon_{\theta}(x_t, y) +\omega(\epsilon_{\theta}(x_t, y) -
         \epsilon_{\theta}(x_t, \emptyset)) \]
     </div>
+    <div class="citation">
+        "Classifier-Free Diffusion Guidance" Ho et al., Neurips Workshop 2021
+    </div>
 </section>
 
 <!-- Slide 4.1.7: Coherence Aware CFG -->
 <section>
     <h3>Coherence Aware CFG (CA-CFG)</h3>
-    <p>We can guide towards <em>high coherence</em> specifically.</p>
-    <div class="card highlight text-center" style="margin-bottom: 20px;">
+    <div class="r-stack" style="margin-bottom: 10px;">
+        <p class="fragment fade-out" data-fragment-index="4">We can guide towards <em>high coherence</em> specifically.
+        </p>
+        <p class="fragment fade-in" data-fragment-index="4"><em>CA-CFG allows to tradeoff diversity and fidelity</em>
+        </p>
+    </div>
+    <div class="text-center" style="margin-bottom: 10px">
         \[ \hat{\epsilon}_{\theta}(x_t, y) = \epsilon_{\theta}(x_t, y, 1) +\omega(\epsilon_{\theta}(x_t, y, 1) -
         \epsilon_{\theta}(x_t, y, 0)) \]
     </div>
-    <img src="assets/cad/ca_cfg.jpg" alt="CA-CFG Diagram" style="height: 300px; margin: 0 auto; display: block;">
+
+    <!-- Images in a single row with fragments -->
+    <div style=" display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px;">
+        <div class="fragment fade-in" data-fragment-index="0" style="text-align: center;">
+            <img src="assets/cad/cfg_images/cfg_rate_0.0.png" alt="CFG Rate 0.0"
+                style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </div>
+        <div class="fragment fade-in" data-fragment-index="1" style="text-align: center;">
+            <img src="assets/cad/cfg_images/cfg_rate_1.0.png" alt="CFG Rate 1.0"
+                style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </div>
+        <div class="fragment fade-in" data-fragment-index="2" style="text-align: center;">
+            <img src="assets/cad/cfg_images/cfg_rate_5.0.png" alt="CFG Rate 5.0"
+                style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </div>
+        <div class="fragment fade-in" data-fragment-index="3" style="text-align: center;">
+            <img src="assets/cad/cfg_images/cfg_rate_20.0.png" alt="CFG Rate 20.0"
+                style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </div>
+    </div>
+
+    <!-- Guidance scale indicator below images -->
+    <div style="position: relative; padding: 0 40px; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 0.85em; color: var(--text-secondary); white-space: nowrap;">Diversity</span>
+            <div style="flex: 1; position: relative; height: 8px; background: var(--bg-secondary); border-radius: 4px;">
+                <!-- Progress bar segments that appear with fragments -->
+                <div class="fragment" data-fragment-index="0"
+                    style="position: absolute; left: 0; top: 0; width: 0%; height: 100%; background: linear-gradient(to right, #6B7280, #9CA3AF); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="1"
+                    style="position: absolute; left: 0; top: 0; width: 33%; height: 100%; background: linear-gradient(to right, #6B7280, #9CA3AF, #60A5FA); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="2"
+                    style="position: absolute; left: 0; top: 0; width: 66%; height: 100%; background: linear-gradient(to right, #6B7280, #9CA3AF, #60A5FA, #F59E0B); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+                <div class="fragment" data-fragment-index="3"
+                    style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(to right, #6B7280, #9CA3AF, #60A5FA, #F59E0B, #4FD1C5); border-radius: 4px; transition: width 0.5s ease;">
+                </div>
+            </div>
+            <span style="font-size: 0.85em; color: #4FD1C5; white-space: nowrap;">Fidelity</span>
+        </div>
+    </div>
+
+    <!-- Guidance value indicators below the bar -->
+    <div style="position: relative; padding: 0 40px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 0.85em; color: transparent; white-space: nowrap;">Diversity</span>
+            <div style="flex: 1; position: relative; height: 40px;">
+                <div class="fragment" data-fragment-index="0"
+                    style="position: absolute; left: 12.5%; top: 5px; transform: translateX(-50%);">
+                    <span
+                        style="font-size: 0.8em; font-weight: bold; color: #9CA3AF; background: #1a1a1a; padding: 3px 10px; border-radius: 10px; border: 2px solid #9CA3AF; white-space: nowrap;">ω
+                        = 0.0</span>
+                </div>
+                <div class="fragment" data-fragment-index="1"
+                    style="position: absolute; left: 37.5%; top: 5px; transform: translateX(-50%);">
+                    <span
+                        style="font-size: 0.8em; font-weight: bold; color: #60A5FA; background: #1a1a1a; padding: 3px 10px; border-radius: 10px; border: 2px solid #60A5FA; white-space: nowrap;">ω
+                        = 1.0</span>
+                </div>
+                <div class="fragment" data-fragment-index="2"
+                    style="position: absolute; left: 62.5%; top: 5px; transform: translateX(-50%);">
+                    <span
+                        style="font-size: 0.8em; font-weight: bold; color: #F59E0B; background: #1a1a1a; padding: 3px 10px; border-radius: 10px; border: 2px solid #F59E0B; white-space: nowrap;">ω
+                        = 5.0</span>
+                </div>
+                <div class="fragment" data-fragment-index="3"
+                    style="position: absolute; left: 87.5%; top: 5px; transform: translateX(-50%);">
+                    <span
+                        style="font-size: 0.8em; font-weight: bold; color: #4FD1C5; background: #1a1a1a; padding: 3px 10px; border-radius: 10px; border: 2px solid #4FD1C5; white-space: nowrap;">ω
+                        = 20.0</span>
+                </div>
+            </div>
+            <span style="font-size: 0.85em; color: transparent; white-space: nowrap;">Fidelity</span>
+        </div>
+    </div>
 </section>
 
 <!-- Slide 4.1.8: Architecture -->
 <section>
     <h3>Text-to-Image Architecture: TextRIN</h3>
-    <img src="assets/cad/textrin.jpg" alt="TextRIN Architecture" class="hero">
+    <div class="r-stack" style="width: 100%; height: 100%;">
+        <object data="assets/cad/text_rin_figure_no_text.svg" type="image/svg+xml" alt="TextRIN Architecture"
+            class="hero fragment fade-out" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+        <object data="assets/cad/text_rin_figure.svg" type="image/svg+xml" alt="TextRIN Architecture"
+            class="hero fragment fade-in" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+    </div>
+    <div class="citation fragment fade-out" data-fragment-index="0">
+        "Scalable Adaptive Computation for Iterative Generation" Jabri et al, ICML 2023
+    </div>
 </section>
 
 <!-- Slide 4.1.9: Varying Coherence (Text) -->
@@ -177,15 +269,16 @@
             <p>Parameters</p>
         </div>
         <div class="card highlight text-center">
-            <h1 class="text-highlight">700k</h1>
-            <p>Steps</p>
+            <h1 class="text-highlight">1K</h1>
+            <p>H100 hours</p>
         </div>
         <div class="card text-center">
-            <h1 class="text-secondary">20M</h1>
+            <h1 class="text-secondary">18M</h1>
             <p>Images</p>
         </div>
     </div>
-    <p class="text-center" style="margin-top: 40px; opacity: 0.8;">Only 20M images (CC12M + LA6+) vs typical billions.
+    <p class="text-center" style="margin-top: 40px; opacity: 0.8;">As a comparaison, SD1.5 has 1.5B parameters and was
+        trained on 1.1B images with around 500k A100 hours.
     </p>
 </section>
 

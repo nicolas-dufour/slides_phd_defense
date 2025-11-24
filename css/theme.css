@@ -43,14 +43,6 @@ body {
 }
 
 /* Background Gradient */
-/* Background Gradient */
-/* .reveal .slides section {
-   This ensures the gradient is visible if applied to section, 
-   but typically we want a global background. 
-   For Reveal.js, we often set data-background on sections or a global background div.
-   Here we set a default background for the body/reveal container if not overridden. 
-} */
-
 .reveal-viewport {
     background: radial-gradient(circle at top left, rgba(79, 209, 197, 0.15), transparent 40%),
         radial-gradient(circle at bottom right, rgba(246, 173, 85, 0.15), transparent 40%),
@@ -231,6 +223,70 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+/* Ensure sections take full height to allow absolute positioning of footer elements */
+.reveal .slides>section {
+    height: 100% !important;
+    top: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+/* Explicitly ensure full width for direct children to fix flex layout issues */
+.reveal .slides>section>* {
+    width: 100%;
+}
+
+
+/* Citation Style */
+.citation {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    max-width: 500px;
+    /* Increased max-width to reduce wrapping */
+    width: auto !important;
+    /* Override the full width rule above */
+
+    /* Visual Style */
+    background: rgba(18, 18, 18, 0.8);
+    /* Darker background for contrast */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--accent-core);
+    /* Accent border */
+    border-left: 4px solid var(--accent-core);
+    /* thicker left border */
+    border-radius: 8px;
+    padding: 12px 16px;
+
+    /* Typography */
+    font-family: 'Fira Code', monospace;
+    font-size: 0.45em;
+    color: var(--text-primary);
+    line-height: 1.4;
+
+    z-index: 100;
+    text-align: left;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Label via pseudo-element */
+.citation::before {
+    content: "REFERENCE";
+    display: block;
+    font-size: 0.7em;
+    font-weight: bold;
+    color: var(--accent-core);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    opacity: 0.8;
 }
 
 /* Reveal.js Overrides for specific elements */
