@@ -75,7 +75,7 @@
         const centerX = width / 2;
         const centerY = height / 2;
         // Adjust radius based on container size and whether legend is shown
-        const radius = Math.min(width, height) / 2 - (showLegend ? 60 : 30);
+        const radius = Math.min(width, height) / 2 - (showLegend ? 80 : 40);
 
         const svg = d3.select(container)
             .append('svg')
@@ -97,7 +97,7 @@
                 .attr('x', width / 2)
                 .attr('y', 0)
                 .attr('text-anchor', 'middle')
-                .attr('font-size', '14px')
+                .attr('font-size', '24px')
                 .attr('font-weight', '600');
 
             // Add "MIRO" in orange
@@ -158,11 +158,11 @@
             // Axis label with color and rotation
             // Increase spacing for specific labels to avoid overlap
             let extraSpacing = 0;
-            if (axis === 'ImageReward') extraSpacing = showLegend ? 30 : 15;
-            else if (axis === 'Aesthetic') extraSpacing = showLegend ? 10 : 5;
-            else if (axis === 'OpenAI CLIP') extraSpacing = showLegend ? 20 : 10;
+            if (axis === 'ImageReward') extraSpacing = showLegend ? 40 : 20;
+            else if (axis === 'Aesthetic') extraSpacing = showLegend ? 15 : 8;
+            else if (axis === 'OpenAI CLIP') extraSpacing = showLegend ? 30 : 15;
 
-            const labelRadius = radius + (showLegend ? 30 : 15) + extraSpacing;
+            const labelRadius = radius + (showLegend ? 40 : 20) + extraSpacing;
             const labelX = Math.cos(angle) * labelRadius;
             const labelY = Math.sin(angle) * labelRadius;
 
@@ -181,7 +181,7 @@
 
             const axisColor = axisColors[axis] || textColor;
             // Smaller font for grid view
-            const fontSize = showLegend ? '12px' : '9px';
+            const fontSize = showLegend ? '16px' : '12px';
 
             g.append('text')
                 .attr('x', labelX)
@@ -226,7 +226,7 @@
                     { x: x5, y: y5, val: formatValue(maxVal) }
                 ].forEach(({ x, y, val }) => {
                     // Add white background
-                    const bbox = { width: 24, height: 14 };
+                    const bbox = { width: 30, height: 18 };
                     g.append('rect')
                         .attr('x', x - bbox.width / 2)
                         .attr('y', y - bbox.height / 2)
@@ -242,7 +242,7 @@
                         .attr('text-anchor', 'middle')
                         .attr('dominant-baseline', 'middle')
                         .attr('fill', valueLabelColor)
-                        .attr('font-size', '9px')
+                        .attr('font-size', '12px')
                         .attr('font-weight', '500')
                         .text(val);
                 });
@@ -503,7 +503,7 @@
         const height = 400;
         const centerX = width / 2;
         const centerY = height / 2;
-        const radius = Math.min(width, height) / 2 - 60;
+        const radius = Math.min(width, height) / 2 - 80;
 
         const svg = d3.select(container)
             .append('svg')
@@ -551,11 +551,11 @@
             // Axis label with rotation
             // Increase spacing for specific labels to avoid overlap
             let extraSpacing = 0;
-            if (axis === 'Position') extraSpacing = 10;
-            else if (axis === 'Single Object') extraSpacing = 20;
-            else if (axis === 'Color Attribution') extraSpacing = 30;
+            if (axis === 'Position') extraSpacing = 15;
+            else if (axis === 'Single Object') extraSpacing = 25;
+            else if (axis === 'Color Attribution') extraSpacing = 35;
 
-            const labelRadius = radius + 30 + extraSpacing;
+            const labelRadius = radius + 40 + extraSpacing;
             const labelX = Math.cos(angle) * labelRadius;
             const labelY = Math.sin(angle) * labelRadius;
 
@@ -579,7 +579,7 @@
                 .attr('text-anchor', 'middle')
                 .attr('dominant-baseline', 'middle')
                 .attr('fill', textColor)
-                .attr('font-size', '11px')
+                .attr('font-size', '14px')
                 .attr('font-weight', '500')
                 .attr('transform', `rotate(${rotation}, ${labelX}, ${labelY})`)
                 .text(axis);
@@ -619,7 +619,7 @@
                 { x: x5, y: y5, val: formatValue(maxVal) }
             ].forEach(({ x, y, val }) => {
                 // Add background
-                const bbox = { width: 24, height: 14 };
+                const bbox = { width: 30, height: 18 };
                 gSvg.append('rect')
                     .attr('x', x - bbox.width / 2)
                     .attr('y', y - bbox.height / 2)
@@ -635,7 +635,7 @@
                     .attr('text-anchor', 'middle')
                     .attr('dominant-baseline', 'middle')
                     .attr('fill', valueLabelColor)
-                    .attr('font-size', '9px')
+                    .attr('font-size', '12px')
                     .attr('font-weight', '500')
                     .text(val);
             });
@@ -927,7 +927,7 @@
         const height = container.offsetHeight || 400;
         const centerX = width / 2;
         const centerY = height / 2 + 20; // Shift down slightly for title
-        const radius = Math.min(width, height) / 2 - 70;
+        const radius = Math.min(width, height) / 2 - 90;
 
         const svg = d3.select(container)
             .append('svg')
@@ -949,7 +949,7 @@
             .attr('y', 30)
             .attr('text-anchor', 'middle')
             .attr('fill', textColor)
-            .attr('font-size', '16px')
+            .attr('font-size', '24px')
             .attr('font-weight', '600')
             .text(title);
 
@@ -965,6 +965,16 @@
                 .attr('stroke', isLightMode ? '#333' : '#666')
                 .attr('stroke-opacity', 0.2);
         }
+
+        // Axis colors for Aesthetic radar
+        const axisColors = {
+            'Pick': '#ff96c8',
+            'Aesthetic': '#69c869',
+            'OpenAI CLIP': '#4fd2c8',
+            'HPSv2': '#6496ff',
+            'CLIP': '#4fd2c8',
+            'ImageReward': '#ff6978'
+        };
 
         // Draw axes
         const numAxes = axes.length;
@@ -982,7 +992,7 @@
                 .attr('stroke-opacity', 0.3);
 
             // Labels
-            const labelRadius = radius + 25;
+            const labelRadius = radius + 35;
             const labelX = Math.cos(angle) * labelRadius;
             const labelY = Math.sin(angle) * labelRadius;
 
@@ -994,13 +1004,15 @@
                 else if (rotation < -90) rotation += 180;
             }
 
+            const axisColor = (dataType === 'aesthetic' && axisColors[axis]) ? axisColors[axis] : textColor;
+
             g.append('text')
                 .attr('x', labelX)
                 .attr('y', labelY)
                 .attr('text-anchor', 'middle')
                 .attr('dominant-baseline', 'middle')
-                .attr('fill', textColor)
-                .attr('font-size', '11px')
+                .attr('fill', axisColor)
+                .attr('font-size', '14px')
                 .attr('font-weight', '500')
                 .attr('transform', `rotate(${rotation}, ${labelX}, ${labelY})`)
                 .text(axis);
@@ -1026,7 +1038,7 @@
             .style('padding', '10px')
             .style('pointer-events', 'none')
             .style('opacity', 0)
-            .style('font-size', '13px')
+            .style('font-size', '16px')
             .style('color', textColor)
             .style('box-shadow', '0 2px 8px rgba(0,0,0,0.15)')
             .style('z-index', '10000');
@@ -1034,6 +1046,7 @@
         // Plot each model
         const polygons = [];
         const allPoints = [];
+        const modelGroups = {}; // Store groups by model name for later access
 
         models.forEach((model, idx) => {
             const modelData = data[model];
@@ -1041,8 +1054,19 @@
             const path = radarPath(normData);
             const color = modelColors[model];
 
+            // Create a group for this model
+            const modelGroup = g.append('g')
+                .attr('id', `group-${containerId}-${model.replace(/\s+/g, '-')}`);
+            
+            modelGroups[model] = modelGroup;
+
+            // Initially hide MIRO and Synth MIRO
+            if (model === 'MIRO' || model === 'Synth MIRO') {
+                modelGroup.style('opacity', 0);
+            }
+
             // Polygon
-            const polygon = g.append('polygon')
+            const polygon = modelGroup.append('polygon')
                 .attr('points', path.map(p => p.join(',')).join(' '))
                 .attr('fill', color)
                 .attr('fill-opacity', 0.1)
@@ -1056,7 +1080,7 @@
             // Points
             const points = [];
             path.forEach((point, i) => {
-                const circle = g.append('circle')
+                const circle = modelGroup.append('circle')
                     .attr('cx', point[0]).attr('cy', point[1]).attr('r', 3)
                     .attr('fill', color)
                     .style('cursor', 'pointer')
@@ -1081,50 +1105,133 @@
         });
 
         // Legend
-        const legendY = centerY - 20;
+        // Position legend to fit within height
+        // Top of legend needs to be at height - (numModels * 15) - padding
+        // Abs Y = centerY + legendY
+        // legendY = Abs Y - centerY
+        const legendHeight = models.length * 15; // approx 60px
+        const paddingBottom = 10;
+        const targetAbsY = height - legendHeight - paddingBottom;
+        const legendY = targetAbsY - centerY;
+        
         const legendX = -centerX + 20;
         const legend = g.append('g').attr('transform', `translate(${legendX}, ${legendY})`);
 
         models.forEach((model, i) => {
             const color = modelColors[model];
-            const y = i * 15;
+            const y = i * 20; // Increased spacing for larger font
 
-            legend.append('rect')
+            const legendItem = legend.append('g')
+                .attr('id', `legend-${containerId}-${model.replace(/\s+/g, '-')}`);
+
+            // Initially hide MIRO and Synth MIRO in legend
+            if (model === 'MIRO' || model === 'Synth MIRO') {
+                legendItem.style('opacity', 0);
+            }
+
+            legendItem.append('rect')
                 .attr('x', 0).attr('y', y)
                 .attr('width', 15).attr('height', 3)
                 .attr('fill', color);
 
-            legend.append('text')
+            legendItem.append('text')
                 .attr('x', 20).attr('y', y + 3)
                 .attr('fill', textColor)
-                .attr('font-size', '10px')
+                .attr('font-size', '14px')
                 .text(model);
         });
 
-        // Animation function
-        container._animateRadar = function () {
-            const duration = 1500;
+        // Function to update visibility based on fragment index
+        container._updateVisibility = function (index) {
+            // Index -1: Show Baselines (Baseline, Synth Baseline)
+            // Index 0: Show MIRO 
+            // Index 1: Show Synth MIRO
 
-            polygons.forEach((poly, i) => {
-                poly.interrupt()
-                    .attr('transform', 'scale(0)')
-                    .transition()
-                    .delay(i * 200) // Stagger models
-                    .duration(duration)
-                    .ease(d3.easeElasticOut.amplitude(1).period(0.6))
-                    .attr('transform', 'scale(1)');
-            });
+            const toggleModel = (modelName, show) => {
+                const groupId = `group-${containerId}-${modelName.replace(/\s+/g, '-')}`;
+                const legendId = `legend-${containerId}-${modelName.replace(/\s+/g, '-')}`;
 
-            allPoints.forEach((points, i) => {
-                points.forEach((p, j) => {
-                    p.interrupt()
+                const group = d3.select(`#${groupId}`);
+                const legend = d3.select(`#${legendId}`);
+
+                if (show) {
+                    // If it's already fully visible (opacity 1) and scaled up, don't re-animate
+                    // But how do we check? simple check on opacity style
+                    const currentOpacity = group.style('opacity');
+                    if (currentOpacity === '1') return;
+
+                    group.style('opacity', 1);
+                    legend.transition().duration(500).style('opacity', 1);
+
+                    // Animate Polygon
+                    group.select('polygon')
+                        .interrupt()
+                        .attr('transform', 'scale(0)')
+                        .transition()
+                        .duration(1000)
+                        .ease(d3.easeElasticOut.amplitude(1).period(0.6))
+                        .attr('transform', 'scale(1)');
+
+                    // Animate Points
+                    group.selectAll('circle')
+                        .interrupt()
                         .attr('r', 0)
                         .transition()
-                        .delay(duration + i * 200 + j * 50)
+                        .delay((d, i) => 500 + i * 50)
                         .duration(400)
                         .ease(d3.easeBackOut)
                         .attr('r', 3);
-                });
+                } else {
+                    // Fade out
+                    group.transition().duration(300).style('opacity', 0)
+                        .on('end', function () {
+                            // Reset to scale 0 for next entrance
+                            d3.select(this).select('polygon').attr('transform', 'scale(0)');
+                            d3.select(this).selectAll('circle').attr('r', 0);
+                        });
+                    legend.transition().duration(300).style('opacity', 0);
+                }
+            };
+
+            // MIRO (Fragment index 0 in logic)
+            toggleModel('MIRO', index >= 0);
+
+            // Synth MIRO (Fragment index 1 in logic)
+            toggleModel('Synth MIRO', index >= 1);
+        };
+
+        // Initial call to ensure correct state
+        container._updateVisibility(-1);
+
+        // Animation function for initial load (Baselines only)
+        container._animateRadar = function () {
+            const duration = 1500;
+            const initialModels = ['Baseline', 'Synth Baseline'];
+
+            polygons.forEach((poly, i) => {
+                if (initialModels.includes(models[i])) {
+                    poly.interrupt()
+                        .attr('transform', 'scale(0)')
+                        .transition()
+                        .delay(i * 200) // Stagger models
+                        .duration(duration)
+                        .ease(d3.easeElasticOut.amplitude(1).period(0.6))
+                        .attr('transform', 'scale(1)');
+                }
+            });
+
+            allPoints.forEach((points, i) => {
+                if (initialModels.includes(models[i])) {
+                    points.forEach((p, j) => {
+                        p.interrupt()
+                            .attr('r', 0)
+                            .transition()
+                            .delay(duration + i * 200 + j * 50)
+                            .duration(400)
+                            .ease(d3.easeBackOut)
+                            .attr('r', 3);
+                    });
+                }
             });
         };
     }

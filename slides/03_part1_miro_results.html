@@ -62,13 +62,35 @@
 <!-- Slide 4.3.8: Synthetic Captions -->
 <section id="miro-synth-slide">
     <h3>Leveraging Synthetic Captions</h3>
-    <div class="cols">
-        <div class="card">
-            <p>Using synthetic captions helps bridge the gap between raw data and desired output.</p>
-        </div>
-        <div class="grid-2" style="height: 500px;">
+    <div
+        style="display: flex; flex-direction: column; height: 100%; box-sizing: border-box; justify-content: space-between;">
+        <!-- Plots Area -->
+        <div
+            style="flex-grow: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; min-height: 0; align-items: center;">
             <div id="radar_synthetic_geneval" style="width: 100%; height: 100%;"></div>
             <div id="radar_synthetic_aesthetic" style="width: 100%; height: 100%;"></div>
+        </div>
+
+        <!-- Text Cards Area -->
+        <div
+            style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: auto; height: auto; padding-bottom: 20px;">
+            <!-- Card 1: Baselines -->
+            <div class="card" style="margin: 0; padding: 1rem; font-size: 0.8em;">
+                <p style="margin: 0;"><strong class="text-highlight">Synthetic captions</strong> are very popular to
+                    train T2I at scale.</p>
+            </div>
+
+            <!-- Card 2: MIRO -->
+            <div class="card fragment" data-fragment-index="1" style="margin: 0; padding: 1rem; font-size: 0.8em;">
+                <p style="margin: 0;"><strong class="text-core">MIRO without synth captions</strong> matches traditional
+                    training with synth captions.</p>
+            </div>
+
+            <!-- Card 3: MIRO + Synth -->
+            <div class="card fragment" data-fragment-index="2" style="margin: 0; padding: 1rem; font-size: 0.8em;">
+                <p style="margin: 0;"><strong class="text-core">MIRO + synth captions</strong> works even better, MIRO
+                    making the synth captions shine.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -331,9 +353,27 @@
                     ['radar_synthetic_geneval', 'radar_synthetic_aesthetic'].forEach(id => {
                         const el = document.getElementById(id);
                         if (el && el._animateRadar) el._animateRadar();
+                        // Initial visibility state
+                        if (el && el._updateVisibility) el._updateVisibility(-1);
                     });
                 }
             }
+
+            const updateSynthRadarVisibility = () => {
+                const currentSlide = Reveal.getCurrentSlide();
+                if (currentSlide && currentSlide.id === 'miro-synth-slide') {
+                    const indices = Reveal.getIndices();
+                    const fIndex = indices.hasOwnProperty('f') ? indices.f : -1;
+
+                    ['radar_synthetic_geneval', 'radar_synthetic_aesthetic'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._updateVisibility) el._updateVisibility(fIndex);
+                    });
+                }
+            };
+
+            Reveal.on('fragmentshown', updateSynthRadarVisibility);
+            Reveal.on('fragmenthidden', updateSynthRadarVisibility);
 
             if (currentSlide.id === 'miro-tts-slide') {
                 if (window.MIRO && window.MIRO.plotTTS) {

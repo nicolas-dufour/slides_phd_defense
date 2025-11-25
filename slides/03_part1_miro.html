@@ -18,16 +18,32 @@
 <!-- Slide 4.3.1: The Alignment Problem -->
 <section id="pipeline-comparison-slide">
     <h3>T2I Models: Powerful but Misaligned</h3>
-    <div class="fit-screen"
-        style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-        <div id="pipelineComparisonAnimation" style="width: 100%; height: 600px; margin: 0 auto;"></div>
-        <!-- Hidden fragments to trigger animation steps -->
-        <div class="fragment" data-fragment-index="1"></div>
-        <div class="fragment" data-fragment-index="2"></div>
-        <div class="fragment" data-fragment-index="3"></div>
-        <div class="fragment" data-fragment-index="4"></div>
-        <div class="fragment" data-fragment-index="5"></div>
-        <div class="fragment" data-fragment-index="6"></div>
+
+    <div class="fit-screen">
+        <div class="pipeline-comparison-container">
+            <!-- Traditional Pipeline -->
+            <div class="pipeline-row">
+                <div class="pipeline-label">Traditional Pipeline</div>
+                <div class="pipeline-stages">
+                    <div class="stage-box web-data">Web-scale Data</div>
+
+                    <div class="arrow fragment fade-in" data-fragment-index="1">→</div>
+                    <div class="stage-box fragment fade-in" data-fragment-index="1">Pretrain</div>
+
+                    <div class="arrow fragment fade-in" data-fragment-index="2">→</div>
+                    <div class="stage-box fragment fade-in" data-fragment-index="2">Fine-tune</div>
+
+                    <div class="arrow fragment fade-in" data-fragment-index="3">→</div>
+                    <div class="stage-box fragment fade-in" data-fragment-index="3" style="position: relative;">
+                        RLHF / DPO
+                        <div class="reward-input-container fragment fade-in" data-fragment-index="3">
+                            <div class="reward-input-arrow">↑</div>
+                            <div class="reward-box">Reward Model(s)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -81,7 +97,6 @@
     </div>
     <script src="slides/js/p5.min.js"></script>
     <script src="slides/js/miro_animation.js"></script>
-    <script src="slides/js/pipeline_comparison_animation.js"></script>
     <script>
         // Function to check if we should start the animation
         function checkAnimations() {
@@ -89,11 +104,6 @@
             if (currentSlide.id === 'miro-slide') {
                 if (window.initMiroAnimation) {
                     window.initMiroAnimation();
-                }
-            }
-            if (currentSlide.id === 'pipeline-comparison-slide') {
-                if (window.initPipelineComparisonAnimation) {
-                    window.initPipelineComparisonAnimation();
                 }
             }
         }
@@ -107,9 +117,6 @@
             Reveal.on('fragmentshown', event => {
                 if (window.miroAnim && typeof window.miroAnim.advance === 'function') {
                     window.miroAnim.advance();
-                }
-                if (window.pipelineComparisonAnim && typeof window.pipelineComparisonAnim.advance === 'function') {
-                    window.pipelineComparisonAnim.advance();
                 }
             });
             Reveal.on('fragmenthidden', event => {
