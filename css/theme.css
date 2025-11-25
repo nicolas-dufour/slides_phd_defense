@@ -289,6 +289,25 @@ body {
     opacity: 0.8;
 }
 
+/* Our Paper Citation Override */
+.citation.our-paper {
+    border-color: var(--accent-highlight);
+    border-left-color: var(--accent-highlight);
+    background: rgba(20, 20, 20, 0.95);
+    /* Slightly clearer background */
+    box-shadow: 0 4px 25px rgba(246, 173, 85, 0.15);
+    /* Glow effect */
+    max-width: 90% !important;
+    /* Wider for full author lists */
+    width: auto !important;
+}
+
+.citation.our-paper::before {
+    content: "PUBLICATION";
+    color: var(--accent-highlight);
+}
+
+
 /* Reveal.js Overrides for specific elements */
 .reveal .controls {
     color: var(--accent-core);
@@ -514,5 +533,5 @@ body {
     background: linear-gradient(to bottom right, #fff, #aaa);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }

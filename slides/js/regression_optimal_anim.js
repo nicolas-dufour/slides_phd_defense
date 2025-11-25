@@ -200,7 +200,7 @@
 
         // Only load map data if map layer is empty (first run)
         if (gMap.selectAll('path').empty()) {
-            d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world => {
+            d3.json('assets/geoloc/countries-110m.json').then(world => {
                 if (!world) return; 
                 
                 const countries = topojson.feature(world, world.objects.countries);
@@ -236,15 +236,8 @@
         }
     }
 
-    // Load TopoJSON library dynamically if not present
-    if (typeof topojson === 'undefined') {
-        const script = document.createElement('script');
-        script.src = 'https://unpkg.com/topojson@3';
-        script.onload = initRegressionOptimalAnim;
-        document.head.appendChild(script);
-    } else {
-        initRegressionOptimalAnim();
-    }
+    // Initialize directly since topojson is now loaded via script tag
+    initRegressionOptimalAnim();
 
     // Register with Reveal
     if (window.Reveal) {
