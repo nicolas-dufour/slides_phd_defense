@@ -25,18 +25,31 @@
 <!-- Slide 5.1.1: The Challenge -->
 <section>
     <h3>Geolocating Street View is Complex</h3>
-    <div class="grid-2">
-        <img src="assets/geoloc/osv_teaser.jpg" alt="Street View Teaser">
-        <div class="card">
-            <ul>
-                <li class="fragment fade-in"><strong>Complexity:</strong> Multiple points of interest, varied clues.
-                </li>
-                <li class="fragment fade-in"><strong>Clues:</strong> Climate, Soil, Architecture, Traffic markers,
-                    Culture/Script.</li>
-                <li class="fragment fade-in"><strong>Requirement:</strong> Finding subtle cues + World Knowledge.</li>
-                <li class="fragment fade-in text-highlight" style="margin-top: 20px;"><em>Conclusion:</em> An excellent
-                    benchmark for Computer Vision.</li>
-            </ul>
+    <div class="grid-2" style="grid-template-columns: 1.3fr 0.7fr;">
+        <img src="assets/geoloc/osv5m_teaser.svg" alt="Street View Teaser"
+            style="width: 100%; height: auto; max-height: 90vh;">
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="card fragment fade-in" style="padding: 1rem; border-left: 4px solid var(--accent-core);">
+                <strong class="text-core">Complexity</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em;">Multiple points of interest, varied clues.</p>
+            </div>
+            <div class="card fragment fade-in" style="padding: 1rem; border-left: 4px solid var(--accent-highlight);">
+                <strong class="text-highlight">Clues</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em;">
+                    <span style="color: #4ade80; font-weight: bold;">Climate & Soil</span>,
+                    <span style="color: #60a5fa; font-weight: bold;">Architecture</span>,
+                    <span style="color: #f87171; font-weight: bold;">Traffic markers</span>,
+                    <span style="color: #c084fc; font-weight: bold;">Culture</span>.
+                </p>
+            </div>
+            <div class="card fragment fade-in" style="padding: 1rem; border-left: 4px solid var(--text-secondary);">
+                <strong class="text-secondary">Requirement</strong>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em;">Finding subtle cues + World Knowledge.</p>
+            </div>
+            <div class="fragment fade-in text-center" style="margin-top: 10px;">
+                <p class="text-core" style="font-size: 1.1em;"><em>Conclusion:</em> An excellent benchmark for Computer
+                    Vision.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -47,11 +60,13 @@
     <p class="text-secondary">"Nothing looks more like a pine tree than a pine tree."</p>
     <div class="grid-2">
         <div class="fragment fade-in">
-            <img src="assets/geoloc/canada_pine.jpg" alt="Canada Pine" style="height: 300px;">
+            <img src="assets/geoloc/canada_pine.jpg" alt="Canada Pine"
+                style="width: 100%; height: auto; max-height: 50vh;">
             <p>Canada</p>
         </div>
         <div class="fragment fade-in">
-            <img src="assets/geoloc/norway_pine.jpg" alt="Norway Pine" style="height: 300px;">
+            <img src="assets/geoloc/norway_pine.jpg" alt="Norway Pine"
+                style="width: 100%; height: auto; max-height: 50vh;">
             <p>Norway</p>
         </div>
     </div>
@@ -69,7 +84,7 @@
                 <li class="text-core"><strong>Open:</strong> Free and Open-access (Thanks Mapillary!).</li>
             </ul>
         </div>
-        <img src="assets/geoloc/osv_distribution.jpg" alt="Dataset Distribution">
+        <img src="assets/geoloc/osv_distribution.png" alt="Dataset Distribution">
     </div>
 </section>
 
@@ -77,7 +92,13 @@
 <section>
     <h3>Why not Regression?</h3>
     <p>Regression underperforms classification-based methods.</p>
-    <img src="assets/geoloc/regression_vs_classification.png" alt="Regression vs Classification" class="hero">
+    <div id="regression_comparison_chart" style="width: 100%; height: 500px; margin: 0 auto;"></div>
+</section>
+
+<!-- Slide 5.1.5: Regression Optimal -->
+<section>
+    <h3 style="margin-bottom: 1em;">Regression optimal is the mean of the distribution</h3>
+    <div id="regression_optimal_anim" style="width: 100%; height: 600px; margin: 0 auto; position: relative;"></div>
 </section>
 
 <!-- Slide 5.1.5: The Uncertainty Issue -->
@@ -99,16 +120,44 @@
 <section>
     <h3>Plonk: Generative Geolocalization</h3>
     <div class="grid-2">
-        <div class="card">
-            <p>Predict conditional distributions, not "hard" locations.</p>
-            <p style="margin-top: 20px;">Sample multiple locations to visualize the probability map.</p>
+        <div style="display: flex; flex-direction: column; gap: 15px; justify-content: center;">
+            <div class="card fragment fade-in"
+                style="display: flex; align-items: center; gap: 15px; padding: 15px; margin: 0;">
+                <div style="font-size: 2em;">📊</div>
+                <p style="margin: 0;"><strong>Model</strong> conditional distributions.</p>
+            </div>
+            <div class="card fragment fade-in"
+                style="display: flex; align-items: center; gap: 15px; padding: 15px; margin: 0;">
+                <div style="font-size: 2em;">🎲</div>
+                <p style="margin: 0;"><strong>Sample</strong> multiple locations to have diverse predictions.</p>
+            </div>
+            <div class="card fragment fade-in"
+                style="display: flex; align-items: center; gap: 15px; padding: 15px; margin: 0;">
+                <div style="font-size: 2em;">⭐</div>
+                <p style="margin: 0;"><strong>Select</strong> your best sample according to the likelihood.</p>
+            </div>
         </div>
         <div>
-            <img src="assets/geoloc/plonk_map.jpg" alt="Plonk Map">
-            <div style="display: flex; gap: 10px; margin-top: 10px;">
-                <img src="assets/geoloc/inat_thumbnail.jpg" style="width: 30%;">
-                <img src="assets/geoloc/yfcc_thumbnail.jpg" style="width: 30%;">
-                <img src="assets/geoloc/osv_thumbnail.jpg" style="width: 30%;">
+            <img src="assets/geoloc/plonk_map.png" alt="Plonk Map">
+            <div style="display: flex; gap: 10px; margin-top: 10px; justify-content: space-between;">
+                <div style="width: 32%; text-align: center;">
+                    <img src="assets/geoloc/plonk_teaser/sample_condor.jpg"
+                        style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border: 3px solid #9333ea; border-radius: 15px;">
+                    <p style="font-size: 16px; margin: 5px 0 0 0; font-weight: bold; text-align: center;">
+                        iNat-21</p>
+                </div>
+                <div style="width: 32%; text-align: center;">
+                    <img src="assets/geoloc/plonk_teaser/nairobi_market.jpg"
+                        style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border: 3px solid #f97316; border-radius: 15px;">
+                    <p style="font-size: 16px; margin: 5px 0 0 0; font-weight: bold; text-align: center;">
+                        YFCC-100M</p>
+                </div>
+                <div style="width: 32%; text-align: center;">
+                    <img src="assets/geoloc/plonk_teaser/osv_nz.jpg"
+                        style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border: 3px solid #3b82f6; border-radius: 15px;">
+                    <p style="font-size: 16px; margin: 5px 0 0 0; font-weight: bold; text-align: center;">
+                        OSV-5M</p>
+                </div>
             </div>
         </div>
     </div>
@@ -118,19 +167,46 @@
 <section>
     <h3>Geolocation as a Generative Process</h3>
     <p><strong>The Trick:</strong> Riemannian Flow Matching to respect Earth's geometry.</p>
-    <img src="assets/geoloc/plonk_pipeline.jpg" alt="Plonk Pipeline" class="hero">
+    <img src="assets/geoloc/plonk_pipeline.png" alt="Plonk Pipeline" class="hero">
 </section>
 
 <!-- Slide 5.1.8: Sampling Demo -->
 <section>
     <h3>Sampling in Action</h3>
-    <video src="assets/geoloc/nairobi_market.mp4" autoplay loop controls style="width: 100%; max-height: 60vh;"></video>
+    <video src="assets/geoloc/nairobi_market.mp4" data-autoplay loop controls
+        style="width: 100%; max-height: 90vh;"></video>
     <p style="font-size: 0.6em;">Sampling locations for a Nairobi market scene.</p>
 </section>
 
-<!-- Slide 5.1.9: Localizability -->
+<!-- Slide 5.1.9a: Diffusion Native Reward: Likelihood -->
 <section>
     <h3>Diffusion Native Reward: Likelihood</h3>
+    <div style="display: flex; flex-direction: column; width: 100%; align-items: center; gap: 10px;">
+        <div id="flow-likelihood-vis" style="width: 90%; height: 550px; position: relative;"></div>
+        <div style="display: flex; gap: 20px; justify-content: center; width: 100%; align-items: center;">
+            <div class="fragment fade-in" style="flex: 2; display: flex; justify-content: center; align-items: center;">
+                <div style="font-size: 0.9em;">
+                    \[ \color{#F6AD55}{\log p_1(x_1)} = \color{#4FD1C5}{\log p_0(x_0)} - \underbrace{\int_0^1 \nabla
+                    \cdot u_t(x_t) dt}_{\color{#FC8181}{\text{Transformation Cost}}} \]
+                </div>
+            </div>
+            <div class="fragment fade-in" style="display: flex; align-items: center; flex: 1; max-width: 400px;">
+                <ul style="margin: 0; padding-left: 20px; font-size: 0.8em; list-style: none;">
+                    <li style="margin-bottom: 8px;"><span style="color: #FC8181; font-weight: bold;">Expansion
+                            (+div)</span><br><span style="color: #888; font-size: 0.9em;">→ Cost > 0 (Likelihood
+                            ↓)</span></li>
+                    <li><span style="color: #68D391; font-weight: bold;">Contraction (-div)</span><br><span
+                            style="color: #888; font-size: 0.9em;">→ Cost < 0 (Likelihood ↑)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 5.1.9b: Localizability -->
+<section>
+    <h3>Localizability</h3>
     <div class="card core">
         <p><strong>True Likelihood:</strong> Accessible via the diffusion model.</p>
         <p><strong>Metric:</strong> Localizability (Negative Entropy).</p>
@@ -239,3 +315,7 @@
         </div>
     </div>
 </section>
+
+<script src="slides/js/regression_comparison.js"></script>
+<script src="slides/js/regression_optimal_anim.js"></script>
+<script src="slides/js/flow_matching_likelihood_anim.js"></script>

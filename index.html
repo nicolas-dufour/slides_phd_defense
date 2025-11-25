@@ -5,10 +5,10 @@
     <meta charset="utf-8">
     <title>Efficient Generative Models through conditioning - Nicolas Dufour</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css" id="theme">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="css/reveal/dist/reset.css">
+    <link rel="stylesheet" href="css/reveal/dist/reveal.css">
+    <link rel="stylesheet" href="css/reveal/dist/theme/black.css" id="theme">
+    <link rel="stylesheet" href="css/katex/dist/katex.min.css">
     <link rel="stylesheet" href="css/theme.css">
 </head>
 
@@ -19,10 +19,10 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
-    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/reveal/dist/reveal.js"></script>
+    <script src="js/reveal/plugin/math/math.js"></script>
+    <script src="js/reveal/plugin/highlight/highlight.js"></script>
+    <script src="js/d3.v7.min.js"></script>
     <script src="js/p5.min.js"></script>
 
     <script>
@@ -99,6 +99,14 @@
                 minScale: 0.2,
                 maxScale: 2.0,
                 plugins: [RevealMath.KaTeX, RevealHighlight]
+            }).then(() => {
+                Reveal.on('slidechanged', event => {
+                    const videos = event.currentSlide.querySelectorAll('video[data-autoplay]');
+                    videos.forEach(video => {
+                        video.currentTime = 0;
+                        video.play();
+                    });
+                });
             });
         });
     </script>
