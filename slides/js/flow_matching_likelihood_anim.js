@@ -147,9 +147,9 @@ const flowLikelihoodSketch = (p) => {
     }
     
     function drawTrajectories() {
-        p.strokeWeight(1);
+        p.strokeWeight(3);
         trajectories.forEach((traj, i) => {
-            const alpha = 30;
+            const alpha = 40;
             
             const px0 = p.map(traj.x0, -6, 6, margin, p.width - margin);
             const py0 = p.map(0, 0, 1, p.height - margin - 80, margin + 80);
@@ -199,7 +199,7 @@ const flowLikelihoodSketch = (p) => {
         
         // Labels
         p.noStroke();
-        p.textSize(14);
+        p.textSize(18);
         p.textStyle(p.BOLD);
         
         p.fill(c_accent_core);
@@ -221,7 +221,7 @@ const flowLikelihoodSketch = (p) => {
         
         // Time Labels
         p.fill(c_text_sec);
-        p.textSize(12);
+        p.textSize(16);
         p.textStyle(p.NORMAL);
         p.textAlign(p.RIGHT);
         p.text("t=0", margin - 10, p.height - margin - 75);
@@ -238,33 +238,33 @@ const flowLikelihoodSketch = (p) => {
         p.translate(xOffset, p.height/2);
         
         p.textAlign(isLeft ? p.LEFT : p.RIGHT);
-        p.textSize(16);
+        p.textSize(24);
         p.textStyle(p.BOLD);
         p.fill(part.col);
         
         let currentDiv = part.divergence * t; 
         let costVal = part.divergence * t; 
         
-        let yStart = -60;
-        let lh = 25;
+        let yStart = -80;
+        let lh = 35;
         
         p.text(part.label, 0, yStart);
         
         p.textStyle(p.NORMAL);
         p.fill(c_text);
-        p.textSize(14);
+        p.textSize(20);
         p.text(`log p(x₀): ${part.logP0.toFixed(2)}`, 0, yStart + lh);
 
         // Visual Bar for Cost
-        let barWidth = 100;
-        let barHeight = 8;
+        let barWidth = 140;
+        let barHeight = 12;
         let costRatio = Math.abs(costVal) / 2.0; 
         costRatio = Math.min(1, costRatio);
         
         // Draw Cost Text Label
         p.fill(c_text);
         let labelWidth = p.textWidth("Cost:");
-        let padding = 10;
+        let padding = 12;
         
         p.text(`Cost:`, 0, yStart + lh*2);
         
@@ -285,16 +285,11 @@ const flowLikelihoodSketch = (p) => {
         
         p.noStroke();
         p.fill(50);
-        p.rect(barX, barY, barWidth, barHeight, 4); // Background
+        p.rect(barX, barY, barWidth, barHeight, 6); // Background
         
         // Foreground Bar
-        // For right align, we might want to fill from right to left? 
-        // Standard rect draws from top-left (x,y).
-        // If we want it to look attached to the label, for left side it grows right.
-        // For right side, it should visually grow left? Or just fill left-to-right inside the box is fine.
-        
         p.fill(costVal > 0 ? c_accent_noise : c_accent_success);
-        p.rect(barX, barY, barWidth * costRatio, barHeight, 4);
+        p.rect(barX, barY, barWidth * costRatio, barHeight, 6);
         
         // Draw Cost Value
         // Left side: to the right of bar
@@ -308,7 +303,7 @@ const flowLikelihoodSketch = (p) => {
         let currentLogP = part.logP0 - costVal;
         p.fill(part.col);
         p.textStyle(p.BOLD);
-        p.textSize(16);
+        p.textSize(24);
         p.text(`log p(xₜ): ${currentLogP.toFixed(2)}`, 0, yStart + lh*3.5);
         
         p.pop();

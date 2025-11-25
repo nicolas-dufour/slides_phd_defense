@@ -2,27 +2,80 @@
 <section>
     <div class="fit-screen">
         <h1 class="part-title">Part I</h1>
-        <h2 class="text-highlight">Making the most out of text to image data</h2>
-        <p class="text-secondary" style="margin-top: 40px;">Focus: Handling noisy datasets and improving control and
-            efficency.</p>
+        <h2 class="text-highlight">Improving Efficiency & Controllability of Generative Models</h2>
+        <p class="text-secondary" style="margin-top: 40px;">Lowering the cost of entry of Text-to-Image models</p>
     </div>
+</section>
+
+<!-- Overview Slide (Part I Active) -->
+<section>
+    <h3>Presentation Overview</h3>
+    <div class="overview-container"
+        style="display: flex; flex-direction: column; gap: 20px; margin-top: 30px; width: 80%; margin-left: auto; margin-right: auto;">
+
+        <!-- Background -->
+        <div class="overview-item"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">📚</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Background</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Foundations of Generative Models: From GANs to Flow Matching.
+                </p>
+            </div>
+        </div>
+
+        <!-- Part I -->
+        <div class="overview-item active"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">🎨</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Part I: Efficient & Controllable
+                    Generation</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Improving Efficiency & Controllability: Training with rewards (CAD, Miro).
+                </p>
+            </div>
+        </div>
+
+        <!-- Part II -->
+        <div class="overview-item"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">🌍</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Part II: Generative Priors for
+                    Vision</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Generative Priors for Reliable Computer Vision (Geolocation).
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        .overview-item.active {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: var(--accent-core) !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .overview-item.active h4 {
+            color: var(--accent-highlight) !important;
+        }
+
+        .overview-item:not(.active) {
+            opacity: 0.4;
+            filter: blur(0.5px);
+        }
+    </style>
 </section>
 
 <!-- Slide 4.1.1: The Noise Problem -->
 <section>
     <h3>Datasets are Noisy by Nature</h3>
     <div class="grid-2">
-        <div class="card">
-            <ul>
-                <li class="fragment fade-in">Diffusion models are powerful and easy to condition.</li>
-                <li class="fragment fade-in" style="margin-top: 20px;"><strong>However:</strong> Aligned datasets are
-                    rare.</li>
-                <li class="fragment fade-in">Real-world data (e.g., web-scraped) contains significant <strong
-                        class="text-noise">annotation noise</strong>.</li>
-                <li class="fragment fade-in" style="margin-top: 20px;"><em>Result:</em> "Noise in annotations makes
-                    training harder."</li>
-            </ul>
-        </div>
         <div style="display: flex; flex-direction: column; gap: 20px;">
             <div class="fragment fade-in">
                 <img src="assets/cad/vancouver_trash.jpg" alt="Vancouver Trash"
@@ -37,8 +90,19 @@
                     caption)</p>
             </div>
         </div>
+        <div class="card">
+            <ul>
+                <li class="fragment fade-in">Diffusion models are powerful and easy to condition.</li>
+                <li class="fragment fade-in" style="margin-top: 20px;"><strong>However:</strong> Aligned datasets are
+                    rare.</li>
+                <li class="fragment fade-in">Real-world data (e.g., web-scraped) contains significant <strong
+                        class="text-noise">annotation noise</strong>.</li>
+                <li class="fragment fade-in" style="margin-top: 20px;"><em>Result:</em> "Noise in annotations makes
+                    training harder."</li>
+            </ul>
+        </div>
     </div>
-    <div class="citation our-paper">
+    <div class="citation our-paper fragment fade-in">
         Nicolas Dufour, Victor Besnier, Vicky Kalogeiton, and David Picard. "Don't drop your samples! Coherence-aware
         training benefits Conditional diffusion." CVPR 2024 (Highlight).
     </div>
@@ -302,19 +366,6 @@
     </div>
 </section>
 
-<!-- Slide 4.1.8: Architecture -->
-<section>
-    <h3>Text-to-Image Architecture: TextRIN</h3>
-    <div class="r-stack" style="width: 100%; height: 100%;">
-        <object data="assets/cad/text_rin_figure_no_text.svg" type="image/svg+xml" alt="TextRIN Architecture"
-            class="hero fragment fade-out" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
-        <object data="assets/cad/text_rin_figure.svg" type="image/svg+xml" alt="TextRIN Architecture"
-            class="hero fragment fade-in" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
-    </div>
-    <div class="citation fragment fade-out" data-fragment-index="0">
-        "Scalable Adaptive Computation for Iterative Generation" Jabri et al, ICML 2023
-    </div>
-</section>
 
 <!-- Slide 4.1.9: Varying Coherence (Text) -->
 <section>

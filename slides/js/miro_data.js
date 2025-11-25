@@ -59,13 +59,13 @@ window.MIRO_DATA = {
     sotaComparison: {
         models: [
             'SD v1.5', 'SD v2.1', 'PixArt-α', 'PixArt-Σ', 'CAD', 'Sana-0.6B', 'Sana-1.6B',
-            'SDXL', 'SD3-medium', 'FLUX-dev', 'MIRO', 'MIRO†', 'IR Scaled MIRO'
+            'SDXL', 'SD3-medium', 'FLUX-dev', 'MIRO', 'MIRO†'
         ],
-        geneval: [43, 50, 48, 52, 50, 64, 66, 55, 62, 67, 68, 75, 75],
-        imagereward: [0.24, 0.38, 0.97, 1.02, 0.69, 1.23, 1.23, 0.46, 1.15, 1.19, 1.11, 1.18, 1.61],
-        params: [0.9, 0.9, 0.6, 0.6, 0.35, 0.6, 1.6, 2.6, 2.0, 12.0, 0.36, 0.36, 0.36], // in billions
-        tflops: [null, null, null, null, 20.8, null, null, null, null, 1540, 4.16, 4.16, 532], // inference TFLOPs
-        isMiro: [false, false, false, false, false, false, false, false, false, false, true, true, true]
+        geneval: [43, 50, 48, 52, 50, 64, 66, 55, 62, 67, 68, 75],
+        imagereward: [0.24, 0.38, 0.97, 1.02, 0.69, 1.23, 1.23, 0.46, 1.15, 1.19, 1.11, 1.18],
+        params: [0.9, 0.9, 0.6, 0.6, 0.35, 0.6, 1.6, 2.6, 2.0, 12.0, 0.36, 0.36], // in billions
+        tflops: [null, null, null, null, 20.8, null, null, null, null, 1540, 4.16, 4.16], // inference TFLOPs
+        isMiro: [false, false, false, false, false, false, false, false, false, false, true, true]
     },
     images: {
         imagesPerReward: {

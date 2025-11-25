@@ -13,11 +13,11 @@
                     more data; we need <em>better</em> usage of data.</li>
             </ul>
         </div>
-        <div style="display: flex; align-items: center; justify-content: center;">
-            <img src="assets/placeholder_icon.png" alt="Summary Icon" style="width: 50%; opacity: 0.8;">
-        </div>
+        <div id="conclusion-summary-viz" style="width: 100%; height: 500px;"></div>
     </div>
 </section>
+
+<script src="slides/js/conclusion_summary.js"></script>
 
 <!-- Slide 6.2: The Philosophy of Efficiency -->
 <section>
@@ -81,3 +81,60 @@
         </div>
     </div>
 </section>
+
+<!-- Extra Slides -->
+<section>
+    <h1>Extra Slides</h1>
+</section>
+
+<!-- Slide: TextRIN Architecture -->
+<section>
+    <h3>Text-to-Image Architecture: TextRIN</h3>
+    <div class="r-stack" style="width: 100%; height: 100%;">
+        <object data="assets/cad/text_rin_figure_no_text.svg" type="image/svg+xml" alt="TextRIN Architecture"
+            class="hero fragment fade-out" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+        <object data="assets/cad/text_rin_figure.svg" type="image/svg+xml" alt="TextRIN Architecture"
+            class="hero fragment fade-in" data-fragment-index="0" style="width: 100%; height: 100%;"></object>
+    </div>
+    <div class="citation fragment fade-out" data-fragment-index="0">
+        "Scalable Adaptive Computation for Iterative Generation" Jabri et al, ICML 2023
+    </div>
+</section>
+
+<!-- Slide: Test Time Scaling -->
+<section id="miro-tts-slide">
+    <h3>Test Time Scaling</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
+        <div id="tts_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="tts_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
+    </div>
+</section>
+
+<script>
+    if (window.Reveal) {
+        Reveal.on('slidechanged', event => {
+            const currentSlide = event.currentSlide;
+            if (currentSlide.id === 'miro-tts-slide') {
+                if (window.MIRO && window.MIRO.plotTTS) {
+                    window.MIRO.plotTTS();
+                    // Trigger animations
+                    ['tts_aesthetic', 'tts_imagereward', 'tts_pick', 'tts_hpsv2'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && el._animateTTS) el._animateTTS();
+                    });
+                }
+            }
+        });
+        Reveal.on('ready', event => {
+            const currentSlide = event.currentSlide;
+            if (currentSlide.id === 'miro-tts-slide') {
+                if (window.MIRO && window.MIRO.plotTTS) {
+                    window.MIRO.plotTTS();
+                }
+            }
+        });
+    }
+</script>
+<script src="slides/js/tsne_animation.js"></script>

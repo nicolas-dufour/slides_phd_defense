@@ -1,14 +1,3 @@
-<!-- Slide 4.3.5: Efficiency -->
-<section id="miro-training-slide">
-    <h3>Faster Training Convergence</h3>
-    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
-        <div id="curve_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="curve_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="curve_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="curve_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
-    </div>
-</section>
-
 <!-- Slide 4.3.6: Training Progress -->
 <!-- Slide 4.3.6a: Training Progress - Panda -->
 <section id="miro-training-progression-panda">
@@ -23,6 +12,16 @@
     <h3>A tiger wearing a tuxedo</h3>
     <div id="progression-tiger"
         style="width: 100%; height: 550px; display: flex; align-items: flex-start; justify-content: center; padding-top: 20px;">
+    </div>
+</section>
+<!-- Slide 4.3.5: Efficiency -->
+<section id="miro-training-slide">
+    <h3>Faster Training Convergence</h3>
+    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
+        <div id="curve_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
+        <div id="curve_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
     </div>
 </section>
 
@@ -96,16 +95,6 @@
 </section>
 
 
-<!-- Slide 4.3.10: Test Time Scaling -->
-<section id="miro-tts-slide">
-    <h3>Test Time Scaling</h3>
-    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
-        <div id="tts_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="tts_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="tts_pick" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="tts_hpsv2" class="plot-container" style="width: 100%; height: 100%;"></div>
-    </div>
-</section>
 
 <!-- Slide 4.3.11a: Controlling Output Rewards - Random Walk Animation -->
 <section id="miro-controlling-rewards-animation">
@@ -219,11 +208,11 @@
 
 
 <!-- Slide 4.3.12: Benchmarking -->
-<section id="miro-sota-slide">
-    <h3>State-of-the-Art Comparison</h3>
-    <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
-        <div id="sota_geneval" class="plot-container" style="width: 100%; height: 100%;"></div>
-        <div id="sota_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
+<section id="miro-sota-slide" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+    <h3 style="margin-bottom: 20px;">State-of-the-Art Comparison</h3>
+    <div class="grid-2"
+        style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; flex-grow: 1; min-height: 0; margin-bottom: 20px;">
+        <div id="sota_geneval" class="plot-container" style="width: 100%; height: 100%; grid-column: span 2;"></div>
         <div id="sota_params" class="plot-container" style="width: 100%; height: 100%;"></div>
         <div id="sota_compute" class="plot-container" style="width: 100%; height: 100%;"></div>
     </div>
@@ -253,7 +242,6 @@
             // Initial plot rendering
             if (window.MIRO) {
                 if (window.MIRO.plotTraining) window.MIRO.plotTraining();
-                if (window.MIRO.plotTTS) window.MIRO.plotTTS();
                 if (window.MIRO.plotRadars) window.MIRO.plotRadars();
                 if (window.MIRO.plotRadarSynthetic) window.MIRO.plotRadarSynthetic();
                 if (window.MIRO.plotRadarSynthetic) window.MIRO.plotRadarSynthetic();
@@ -375,16 +363,6 @@
             Reveal.on('fragmentshown', updateSynthRadarVisibility);
             Reveal.on('fragmenthidden', updateSynthRadarVisibility);
 
-            if (currentSlide.id === 'miro-tts-slide') {
-                if (window.MIRO && window.MIRO.plotTTS) {
-                    window.MIRO.plotTTS();
-                    // Trigger animations
-                    ['tts_aesthetic', 'tts_imagereward', 'tts_pick', 'tts_hpsv2'].forEach(id => {
-                        const el = document.getElementById(id);
-                        if (el && el._animateTTS) el._animateTTS();
-                    });
-                }
-            }
 
             if (currentSlide.id === 'miro-sota-slide') {
                 if (window.MIRO && window.MIRO.plotSOTAComparison) {

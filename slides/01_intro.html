@@ -12,126 +12,425 @@
     </div>
 </section>
 
-<!-- Slide 2: Table of Contents -->
-<section>
-    <h3>Overview</h3>
-    <div class="card text-left" style="padding: 40px;">
-        <ul style="list-style: none; padding: 0;">
-            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
-                <span class="text-core">1. Introduction</span>
-            </li>
-            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
-                <span class="text-core">2. Part I: Making the most out of text to image data</span>
-                <ul style="font-size: 0.8em; margin-left: 40px; color: var(--text-secondary);">
-                    <li>Coherence Aware Diffusion (CAD)</li>
-                    <li>Multi-Reward Conditioning (MIRO)</li>
-                    <li>Text-to-Image on ImageNet</li>
-                </ul>
-            </li>
-            <li class="fragment fade-in" style="margin-bottom: 20px; font-size: 1.2em;">
-                <span class="text-core">3. Part II: Solving Computer Vision Tasks through Generative Models</span>
-                <ul style="font-size: 0.8em; margin-left: 40px; color: var(--text-secondary);">
-                    <li>Geolocation (Plonk)</li>
-                </ul>
-            </li>
-            <li class="fragment fade-in" style="font-size: 1.2em;">
-                <span class="text-core">4. Conclusion</span>
-            </li>
-        </ul>
-    </div>
-</section>
-
 <!-- Slide 3.1: The Generative Revolution -->
 <section>
     <h3>From Blurry to Photorealism</h3>
-    <div class="grid-2">
-        <div class="card fragment fade-in">
-            <p><strong>Evolution:</strong> Generative models have evolved from low-res VAEs to hyper-realistic
-                Diffusion.</p>
-            <p style="margin-top: 20px;"><strong>The Missing Piece:</strong> We have <span
-                    class="text-core">Quality</span>, but we lack <span class="text-highlight">Control</span>.</p>
-            <p style="margin-top: 20px;"><strong>Goal:</strong> Moving from "Generating Data" to "Designing Content".
-            </p>
+
+    <!-- Stylized Text Row -->
+    <div class="fragment fade-in"
+        style="display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 0; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; width: 100%; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 40px;">
+
+        <!-- Section 1: Evolution -->
+        <div
+            style="padding: 20px 25px; border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="font-size: 1.2em;">📈</span>
+                <span
+                    style="font-weight: 600; color: var(--text-secondary); font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase;">Evolution</span>
+            </div>
+            <div style="font-size: 0.9em; line-height: 1.3;">
+                Low-res VAEs <span class="text-secondary">&rarr;</span> <span class="text-primary">Photorealism</span>
+            </div>
         </div>
-        <div class="fragment fade-in" style="position: relative;">
-            <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
-                <div>
-                    <img src="assets/intro/vae_blur.jpg" alt="VAE 2014" style="height: 300px;">
-                    <p class="text-secondary" style="font-size: 0.6em;">2014 (VAE)</p>
-                </div>
-                <div style="font-size: 2em;">&rarr;</div>
-                <div>
-                    <img src="assets/intro/flux_realism.jpg" alt="Diffusion 2025" style="height: 300px;">
-                    <p class="text-secondary" style="font-size: 0.6em;">2025 (Diffusion)</p>
-                </div>
+
+        <!-- Section 2: The Gap -->
+        <div
+            style="padding: 20px 25px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="font-size: 1.2em;">🧩</span>
+                <span
+                    style="font-weight: 600; color: var(--text-secondary); font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase;">The
+                    Missing Piece</span>
+            </div>
+            <div style="font-size: 0.9em; line-height: 1.3; text-align: center;">
+                Quality is solved, but we need <br><span class="text-core" style="font-weight: bold;">Efficiency &
+                    Control</span>
+            </div>
+        </div>
+
+        <!-- Section 3: Goal -->
+        <div
+            style="padding: 20px 25px; border-left: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span
+                    style="font-weight: 600; color: var(--text-secondary); font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase;">Goal</span>
+                <span style="font-size: 1.2em;">🎯</span>
+            </div>
+            <div style="font-size: 0.9em; line-height: 1.3; text-align: right;">
+                <span class="text-core">Efficient</span> & <span class="text-highlight">Controllable</span>
+                <br>Photorealism
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Animation Row -->
+    <div
+        style="position: relative; height: 350px; width: 100%; display: flex; align-items: center; justify-content: space-between;">
+        <!-- Timeline Line -->
+        <div class="fragment fade-in"
+            style="position: absolute; top: 50%; left: 5%; right: 5%; height: 2px; background: linear-gradient(90deg, transparent, var(--text-secondary), transparent); z-index: 0; transform: translateY(-50%);">
+        </div>
+
+        <!-- 2014 GANs -->
+        <div class="fragment fade-up" style="z-index: 1; text-align: center; width: 22%; position: relative;">
+            <div style="background: var(--bg-color); padding: 5px; display: inline-block; border-radius: 8px;">
+                <img src="assets/intro/image_gen_progress/gans_2014.png"
+                    style="height: 180px; width: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            </div>
+            <div style="margin-top: 15px;">
+                <strong style="font-size: 1.2em; display: block; margin-bottom: 5px;">2014</strong>
+                <span
+                    style="font-size: 0.7em; color: var(--text-secondary); background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 12px;">GANs</span>
+            </div>
+        </div>
+
+        <!-- 2018 StyleGAN -->
+        <div class="fragment fade-up" style="z-index: 1; text-align: center; width: 22%; position: relative;">
+            <div style="background: var(--bg-color); padding: 5px; display: inline-block; border-radius: 8px;">
+                <img src="assets/intro/image_gen_progress/stylegan_2018.png"
+                    style="height: 180px; width: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            </div>
+            <div style="margin-top: 15px;">
+                <strong style="font-size: 1.2em; display: block; margin-bottom: 5px;">2018</strong>
+                <span
+                    style="font-size: 0.7em; color: var(--text-secondary); background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 12px;">StyleGAN</span>
+            </div>
+        </div>
+
+        <!-- 2022 Stable Diffusion -->
+        <div class="fragment fade-up" style="z-index: 1; text-align: center; width: 22%; position: relative;">
+            <div style="background: var(--bg-color); padding: 5px; display: inline-block; border-radius: 8px;">
+                <img src="assets/intro/image_gen_progress/stable_diffusion_2022.png"
+                    style="height: 180px; width: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            </div>
+            <div style="margin-top: 15px;">
+                <strong style="font-size: 1.2em; display: block; margin-bottom: 5px;">2022</strong>
+                <span
+                    style="font-size: 0.7em; color: var(--text-secondary); background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 12px;">Latent
+                    Diffusion</span>
+            </div>
+        </div>
+
+        <!-- 2025 Flux -->
+        <div class="fragment fade-up" style="z-index: 1; text-align: center; width: 22%; position: relative;">
+            <div style="background: var(--bg-color); padding: 5px; display: inline-block; border-radius: 8px;">
+                <img src="assets/intro/image_gen_progress/flux_2_2025.png"
+                    style="height: 180px; width: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            </div>
+            <div style="margin-top: 15px;">
+                <strong style="font-size: 1.2em; display: block; margin-bottom: 5px;">2025</strong>
+                <span
+                    style="font-size: 0.7em; color: var(--text-secondary); background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 12px;">Flux
+                    2</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Slide 3.2: The Problem -->
+<!-- Slide 3.5: Why Efficiency Matters -->
 <section>
-    <h3>The Control Gap</h3>
-    <div class="grid-3">
-        <div class="card fragment fade-up">
-            <div style="font-size: 3em; margin-bottom: 20px;">🎯</div>
-            <h4>1. Alignment</h4>
-            <p style="font-size: 0.8em;">Models often fail to align with human preferences or abstract concepts.</p>
+    <h3>Why Efficiency Matters?</h3>
+    <div
+        style="display: flex; flex-direction: column; gap: 30px; align-items: center; justify-content: center; margin-top: 30px;">
+
+        <!-- Point 1: Cost -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(255,215,0,0.3));">
+                💰</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Cost of Entry</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Training SD in 2022 cost ~$2M. <br>Barriers are high for academia.
+                </p>
+            </div>
         </div>
-        <div class="card fragment fade-up" style="transition-delay: 0.1s;">
-            <div style="font-size: 3em; margin-bottom: 20px;">📉</div>
-            <h4>2. Efficiency</h4>
-            <p style="font-size: 0.8em;">Training requires massive, curated datasets (Billion-scale).</p>
+
+        <!-- Point 2: Democratization -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(100,200,255,0.3));">
+                🎓</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Democratization</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Efficient models allow more labs to participate in research.
+                </p>
+            </div>
         </div>
-        <div class="card fragment fade-up" style="transition-delay: 0.2s;">
-            <div style="font-size: 3em; margin-bottom: 20px;">🎲</div>
-            <h4>3. Reliability</h4>
-            <p style="font-size: 0.8em;">Deterministic outputs hide uncertainty, making them brittle for decision
-                making.</p>
+
+        <!-- Point 3: Data Efficiency -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(100,255,100,0.3));">
+                📊</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Data Efficiency</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Most fields don't have billions of images. <br>We need to do more with less.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.5b: Why Controllability Matters -->
+<section>
+    <h3>Why Controllability Matters?</h3>
+    <div
+        style="display: flex; flex-direction: column; gap: 30px; align-items: center; justify-content: center; margin-top: 30px;">
+
+        <!-- Point 1: Artistic Expression -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(255,105,180,0.3));">
+                🎨</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Artistic Expression</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Tools must serve human creativity, not replace it. <br>Fine-grained control is essential for
+                    artists.
+                </p>
+            </div>
+        </div>
+
+        <!-- Point 2: Human Alignment -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(79,209,197,0.3));">
+                🤝</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Human Alignment</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Ensuring outputs match user intent and ethical standards. <br>Safety and preference alignment.
+                </p>
+            </div>
+        </div>
+
+        <!-- Point 3: Solving Vision Tasks -->
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div
+                style="font-size: 4em; min-width: 100px; text-align: center; filter: drop-shadow(0 0 10px rgba(246,173,85,0.3));">
+                🛠️</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Solving Vision Tasks</h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Transforming generation into a tool for restoration and editing. <br>Solving inverse problems
+                    through priors.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.5c: Thesis Statement -->
+<section>
+    <div class="fit-screen">
+
+        <h1 style="font-size: 3.5em; line-height: 1.1; margin-top: 0; margin-bottom: 40px;">
+            <span class="text-core">Efficiency</span>
+            <div style="font-size: 0.4em; opacity: 0.5; margin: 15px 0; font-weight: 300;">comes from</div>
+            <span class="text-highlight">Controllability</span>
+        </h1>
+
+        <div class="fragment fade-in"
+            style="background: rgba(255,255,255,0.05); padding: 20px 40px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);">
+            <p style="margin: 0; font-size: 1.1em;">By controlling the generation process, we achieve <br>better results
+                with less compute and data.</p>
         </div>
     </div>
 </section>
 
-<!-- Slide 3.3: Motivation -->
+
+<!-- Slide 3.5c: The Need for Reliability -->
 <section>
-    <h3>Why does this matter?</h3>
-    <div class="grid-2">
-        <div class="card">
-            <ul>
-                <li class="fragment fade-in" style="margin-bottom: 20px;">
-                    <strong>Creative Tools:</strong> Precise editing requires perfect adherence.
-                    <br><span class="text-secondary" style="font-size: 0.8em;">(e.g., "Keep the identity, change the
-                        light")</span>
-                </li>
-                <li class="fragment fade-in" style="margin-bottom: 20px;">
-                    <strong>Science & Medicine:</strong> Rare diseases or scientific phenomena lack "Big Data".
-                </li>
-                <li class="fragment fade-in">
-                    <strong>Safety:</strong> Autonomous systems need to know <em>what they don't know</em>
-                    (Uncertainty).
-                </li>
-            </ul>
+    <h3>The Need for Reliability</h3>
+    <div
+        style="display: flex; flex-direction: column; gap: 40px; align-items: center; justify-content: center; margin-top: 30px;">
+
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div style="font-size: 4em; min-width: 100px; text-align: center;">🤔</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">The Overconfidence Problem
+                </h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    Standard Deep Learning models are often confidently wrong. <br>Accuracy is not enough; we need
+                    calibration.
+                </p>
+            </div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <img src="assets/intro/creative_tool.jpg" class="fragment fade-in" style="width: 100%; border-radius: 8px;">
-            <img src="assets/intro/medical_scan.jpg" class="fragment fade-in" style="width: 100%; border-radius: 8px;">
-            <img src="assets/intro/autonomous_car.jpg" class="fragment fade-in"
-                style="width: 100%; border-radius: 8px; grid-column: span 2;">
+
+        <div class="fragment fade-up"
+            style="display: flex; align-items: center; gap: 30px; background: rgba(255,255,255,0.05); padding: 30px 40px; border-radius: 16px; width: 80%; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div style="font-size: 4em; min-width: 100px; text-align: center;">📉</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.4em;">Knowing What We Don't Know
+                </h4>
+                <p style="margin: 0; font-size: 1.1em; color: var(--text-secondary); line-height: 1.4;">
+                    For real-world deployment, expressing <strong>uncertainty</strong> is critical. <br>This is
+                    especially true for Generative Models.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.5d: Why Confidence Matters (Use Cases) -->
+<section>
+    <h3>Why Confidence Matters?</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 90%; margin-top: 30px;">
+
+        <!-- Medical Imaging -->
+        <div class="fragment fade-up"
+            style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 20px; align-items: center;">
+            <div style="font-size: 3.5em;">🏥</div>
+            <div>
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.2em;">Medical Imaging</h4>
+                <p style="margin: 0; font-size: 0.9em; color: var(--text-secondary); line-height: 1.3;">
+                    Risk of misdiagnosis. Hallucinations are dangerous.
+                </p>
+            </div>
+        </div>
+
+        <!-- Autonomous Systems -->
+        <div class="fragment fade-up"
+            style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 20px; align-items: center;">
+            <div style="font-size: 3.5em;">🚗</div>
+            <div>
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.2em;">Autonomous Systems</h4>
+                <p style="margin: 0; font-size: 0.9em; color: var(--text-secondary); line-height: 1.3;">
+                    Safety critical. Must know when sensors fail.
+                </p>
+            </div>
+        </div>
+
+        <!-- Scientific Discovery -->
+        <div class="fragment fade-up"
+            style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); display: flex; gap: 20px; align-items: center;">
+            <div style="font-size: 3.5em;">🔬</div>
+            <div>
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.2em;">Scientific Discovery</h4>
+                <p style="margin: 0; font-size: 0.9em; color: var(--text-secondary); line-height: 1.3;">
+                    Data reliability. Distinguishing signal from noise.
+                </p>
+            </div>
+        </div>
+
+        <!-- Geolocation -->
+        <div class="fragment fade-up"
+            style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 16px; border: 1px solid var(--accent-core); box-shadow: 0 0 20px rgba(79,209,197,0.2); display: flex; gap: 20px; align-items: center;">
+            <div style="font-size: 3.5em;">🌍</div>
+            <div>
+                <h4 style="margin: 0 0 10px 0; color: var(--accent-core); font-size: 1.2em;">Geolocation</h4>
+                <p style="margin: 0; font-size: 0.9em; color: var(--text-secondary); line-height: 1.3;">
+                    Navigating the world. Ambiguity in location.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.5f: Generative Models for Reliability -->
+<section>
+    <div class="fit-screen">
+        <h1 style="font-size: 2.5em; line-height: 1.2; margin-bottom: 50px;">
+            <span class="text-core">Conditional Generative Models</span>
+            <div style="font-size: 0.6em; font-weight: 300; margin: 10px 0; color: var(--text-primary);">are perfect for
+            </div>
+            <span class="text-highlight">Reliable Deep Learning</span>
+        </h1>
+
+        <div class="grid-2" style="width: 90%; gap: 30px;">
+            <!-- Benefit 1 -->
+            <div class="fragment fade-up"
+                style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: var(--accent-core);">Modeling Ambiguity</h4>
+                <p style="font-size: 0.9em; color: var(--text-secondary);">
+                    Instead of a single prediction, we model the <strong class="text-primary">full distribution</strong>
+                    $p(y|x)$.
+                </p>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="fragment fade-up"
+                style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: var(--accent-core);">Uncertainty Quantification</h4>
+                <p style="font-size: 0.9em; color: var(--text-secondary);">
+                    Access to likelihoods allows us to know <strong class="text-primary">when the model is
+                        unsure</strong>.
+                </p>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Slide 3.4: Thesis Statement -->
+<!-- Slide 3.5g: Thesis Objectives Summary -->
 <section>
-    <div class="card highlight" style="padding: 60px; text-align: center;">
-        <h2 style="line-height: 1.4;">
-            "The next frontier for generative AI lies in developing models that are not only <span
-                class="text-primary">Powerful</span>, but also <span class="text-core">Efficient</span>, <span
-                class="text-core">Aligned</span>, and <span class="text-core">Reliable</span>."
-        </h2>
-        <p style="margin-top: 40px; font-size: 1.2em; color: var(--text-secondary);">
-            <strong>Focus:</strong> Data Efficiency, Multi-Reward Alignment, and Probabilistic Reasoning.
-        </p>
+    <h3>Thesis Objectives</h3>
+    <div
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 90%;">
+
+        <div
+            style="display: flex; align-items: center; justify-content: center; gap: 40px; width: 100%; position: relative;">
+
+            <!-- Connecting Line Background -->
+            <div class="fragment fade-in" data-fragment-index="1"
+                style="position: absolute; top: 40%; left: 15%; right: 15%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-core), transparent); opacity: 0.5; z-index: 0;">
+            </div>
+
+            <!-- Goal 1: Generation -->
+            <div class="fragment fade-right" data-fragment-index="2"
+                style="flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; height: 300px; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 1; backdrop-filter: blur(10px);">
+                <div style="font-size: 3em; margin-bottom: 15px;">🎨</div>
+                <h4 style="color: var(--accent-highlight); margin-bottom: 10px;">Better Generation</h4>
+                <p style="font-size: 0.9em; color: var(--text-secondary); line-height: 1.4;">
+                    Improving <strong>Efficiency</strong> & <strong>Controllability</strong> of Generative Models.
+                </p>
+                <div
+                    style="margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); width: 100%;">
+                    <span class="text-core" style="font-size: 0.8em; font-weight: bold;">Part I</span>
+                </div>
+            </div>
+
+            <!-- Center: Generative Models -->
+            <div class="fragment fade-up" data-fragment-index="1"
+                style="display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2;">
+                <div
+                    style="background: var(--bg-primary); border: 2px solid var(--accent-core); padding: 20px; border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(79,209,197,0.4);">
+                    <span style="font-size: 2.5em;">🧠</span>
+                </div>
+                <div
+                    style="font-weight: bold; color: var(--accent-core); font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; background: var(--bg-primary); padding: 0 10px; border-radius: 4px;">
+                    Generative<br>Models</div>
+            </div>
+
+            <!-- Goal 2: Understanding -->
+            <div class="fragment fade-left" data-fragment-index="3"
+                style="flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; height: 300px; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 1; backdrop-filter: blur(10px);">
+                <div style="font-size: 3em; margin-bottom: 15px;">👁️</div>
+                <h4 style="color: var(--accent-highlight); margin-bottom: 10px;">Better Understanding</h4>
+                <p style="font-size: 0.9em; color: var(--text-secondary); line-height: 1.4;">
+                    Leveraging generative priors for <strong>Reliable</strong> Computer Vision.
+                </p>
+                <div
+                    style="margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); width: 100%;">
+                    <span class="text-core" style="font-size: 0.8em; font-weight: bold;">Part II</span>
+                </div>
+            </div>
+
+        </div>
+
     </div>
 </section>
 
@@ -144,22 +443,89 @@
     </div>
 </section>
 
+<!-- Overview Slide (Background Active) -->
+<section>
+    <h3>Presentation Overview</h3>
+    <div class="overview-container"
+        style="display: flex; flex-direction: column; gap: 20px; margin-top: 30px; width: 80%; margin-left: auto; margin-right: auto;">
+
+        <!-- Background -->
+        <div class="overview-item active"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">📚</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Background</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Foundations of Generative Models: From GANs to Flow Matching.
+                </p>
+            </div>
+        </div>
+
+        <!-- Part I -->
+        <div class="overview-item"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">🎨</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Part I: Efficient & Controllable
+                    Generation</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Improving Efficiency & Controllability: Training with rewards (CAD, Miro).
+                </p>
+            </div>
+        </div>
+
+        <!-- Part II -->
+        <div class="overview-item"
+            style="display: flex; align-items: center; gap: 30px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; background: rgba(255,255,255,0.02);">
+            <div class="icon" style="font-size: 3em; min-width: 80px; text-align: center;">🌍</div>
+            <div style="text-align: left;">
+                <h4 style="margin: 0; color: var(--accent-core); font-size: 1.2em;">Part II: Generative Priors for
+                    Vision</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em; color: var(--text-secondary);">
+                    Generative Priors for Reliable Computer Vision (Geolocation).
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        .overview-item.active {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: var(--accent-core) !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .overview-item.active h4 {
+            color: var(--accent-highlight) !important;
+        }
+
+        .overview-item:not(.active) {
+            opacity: 0.4;
+            filter: blur(0.5px);
+        }
+    </style>
+</section>
+
 <!-- Slide 3.7: The Generative Landscape -->
 <section>
     <h3>Families of Generative Models</h3>
     <div class="grid-2">
         <div class="card">
             <ul>
-                <li class="fragment fade-in"><strong>GANs:</strong> High quality, hard to train (Adversarial).</li>
-                <li class="fragment fade-in"><strong>VAEs:</strong> Easy to train, blurry results (Lower bound).</li>
-                <li class="fragment fade-in"><strong>Autoregressive:</strong> Discrete, slow sampling.</li>
-                <li class="fragment fade-in"><strong class="text-core">Diffusion / Flows:</strong> The sweet spot.
+                <li class="fragment fade-in" data-fragment-index="0"><strong>GANs:</strong> High quality, hard to train
+                    (Adversarial).</li>
+                <li class="fragment fade-in" data-fragment-index="1"><strong>VAEs:</strong> Easy to train, blurry
+                    results (Lower bound).</li>
+                <li class="fragment fade-in" data-fragment-index="2"><strong>Autoregressive:</strong> Discrete, slow
+                    sampling.</li>
+                <li class="fragment fade-in" data-fragment-index="3"><strong class="text-core">Diffusion /
+                        Flows:</strong> The sweet spot.
                     Iterative refinement, stable training.</li>
             </ul>
         </div>
-        <div>
-            <img src="assets/intro/gen_landscape.png" alt="Generative Landscape">
-        </div>
+        <div id="generative-landscape" style="width: 100%; height: 500px;"></div>
     </div>
 </section>
 
@@ -233,6 +599,7 @@
 </section>
 
 <script src="slides/js/related_work.js"></script>
+<script src="slides/js/generative_landscape.js"></script>
 <script>
     // Initialize animations when the script loads
     if (window.initVectorFieldAnimation) window.initVectorFieldAnimation('vector-field-canvas');

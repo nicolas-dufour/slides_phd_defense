@@ -14,8 +14,7 @@
         // Create GenEval barplot
         createBarplot('sota_geneval', data.models, data.geneval, data.isMiro, data.params, data.tflops, 'GenEval Overall Score', [0, 80], false, false);
 
-        // Create ImageReward barplot
-        createBarplot('sota_imagereward', data.models, data.imagereward, data.isMiro, data.params, data.tflops, 'ImageReward Score', [0, 1.7], false, false);
+        // ImageReward barplot removed
 
         // Create Parameters barplot with log scale
         createBarplot('sota_params', data.models, data.params, data.isMiro, data.params, data.tflops, 'Model Parameters (Billions)', [0.1, 15], true, true);
@@ -196,6 +195,67 @@
                     tooltip.style('opacity', 0);
                 });
 
+            // Annotations
+            const annotations = [];
+            if (containerId === 'sota_params') {
+                annotations.push({ label: 'FLUX-dev', text: '×34 vs MIRO' });
+            }
+            if (containerId === 'sota_compute') {
+                annotations.push({ label: 'FLUX-dev', text: '×370 inference compute' });
+            }
+
+            const annotationGroup = g.append('g').attr('class', 'annotations');
+            
+            const annotationSelection = annotationGroup.selectAll('.annotation-group')
+                .data(annotations)
+                .enter()
+                .append('g')
+                .attr('class', 'annotation-group')
+                .attr('opacity', 0);
+            
+            annotationSelection.each(function(d) {
+                const group = d3.select(this);
+                
+                // Text
+                const text = group.append('text')
+                    .attr('text-anchor', 'middle')
+                    .attr('fill', '#ffffff')
+                    .attr('font-size', '16px')
+                    .attr('font-weight', 'bold')
+                    .attr('dy', '0.35em')
+                    .text(d.text);
+                
+                // Background rect (insert before text)
+                // Need to render temporarily to get bbox
+                const bbox = text.node().getBBox();
+                const paddingX = 10;
+                const paddingY = 6;
+                
+                group.insert('rect', 'text')
+                    .attr('x', -bbox.width/2 - paddingX)
+                    .attr('y', -bbox.height/2 - paddingY + 2) // adjust for baseline
+                    .attr('width', bbox.width + paddingX * 2)
+                    .attr('height', bbox.height + paddingY * 2)
+                    .attr('rx', 6)
+                    .attr('ry', 6)
+                    .attr('fill', '#ef4444') // Red accent for emphasis
+                    .attr('stroke', '#fff')
+                    .attr('stroke-width', 2);
+            });
+
+            function updateAnnotations() {
+                annotationSelection.each(function(d) {
+                   const label = d.label;
+                   const barData = bars.data().find(item => item.label === label);
+                   if (barData) {
+                       const x = xScale(label) + xScale.bandwidth() / 2;
+                       const y = yScale(barData.value) - 25;
+                       d3.select(this)
+                           .attr('transform', `translate(${x},${y})`);
+                   }
+                });
+            }
+
             function sortBars() {
                 // Create sorted indices array (sort by value, smallest to largest)
                 const indices = labels.map((_, i) => i);
@@ -226,12 +286,25 @@
                         .attr('font-size', '10px')
                         .attr('transform', 'rotate(-45)')
                         .style('text-anchor', 'end'));
+                
+                // Animate annotations
+                annotationSelection.transition()
+                    .duration(1200)
+                    .ease(d3.easeCubicInOut)
+                    .attr('transform', function(d) {
+                        const label = d.label;
+                        const barData = bars.data().find(item => item.label === label);
+                        const x = xScale(label) + xScale.bandwidth() / 2;
+                        const y = yScale(barData.value) - 25;
+                        return `translate(${x},${y})`;
+                    });
             }
 
             // Store animation function for replay capability
             container._animateBarplot = function () {
                 // Cancel any ongoing transitions first
                 bars.interrupt();
+                annotationSelection.interrupt();
 
                 // Reset x scale to original unsorted order
                 xScale.domain(labels);
@@ -241,6 +314,10 @@
                     .attr('x', d => xScale(d.label))
                     .attr('y', useLogScale ? yScale(yRange[0]) : innerHeight)
                     .attr('height', useLogScale ? innerHeight - yScale(yRange[0]) : 0);
+                
+                // Reset annotations
+                annotationSelection.attr('opacity', 0);
+                updateAnnotations();
 
                 // Reset axis to original order
                 g.select('.axis-bottom')
@@ -263,7 +340,8 @@
                     .on('end', function (d, i) {
                         // Trigger sorting animation only after the last bar finishes growing
                         if (i === labels.length - 1) {
-                            setTimeout(() => sortBars(), 500);
+                            annotationSelection.transition().duration(500).attr('opacity', 1);
+                            setTimeout(() => sortBars(), 1000);
                         }
                     });
             };
