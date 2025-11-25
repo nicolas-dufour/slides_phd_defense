@@ -1,7 +1,7 @@
 <!-- Slide 5: Section Header -->
 <section>
     <div class="fit-screen">
-        <h1 class="r-fit-text">Part II</h1>
+        <h1 class="part-title">Part II</h1>
         <h2 class="text-core">Solving Computer Vision Tasks through Generative Models</h2>
         <p class="text-secondary" style="margin-top: 40px;">A case study around <strong>Geolocation</strong>.</p>
     </div>
@@ -207,40 +207,75 @@
 <!-- Slide 5.1.9b: Localizability -->
 <section>
     <h3>Localizability</h3>
-    <div class="card core">
-        <p><strong>True Likelihood:</strong> Accessible via the diffusion model.</p>
-        <p><strong>Metric:</strong> Localizability (Negative Entropy).</p>
+
+    <!-- Figure with labels -->
+    <div style="width: 75%; margin: 0 auto 20px auto;">
+        <img src="assets/geoloc/localizability.svg" alt="Localizability Examples"
+            style="width: 100%; display: block; margin: 0 auto;">
+
+        <div
+            style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-family: Times, serif; font-size: 1.2em;">
+            <div style="flex: 1; text-align: center;">non-localizable</div>
+            <div style="flex: 0.4; display: flex; align-items: center; padding: 0 5px;">
+                <div style="width: 100%; height: 4px; background: white; position: relative;">
+                    <div
+                        style="position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid white;">
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; text-align: center;">localizable</div>
+            <div style="flex: 0.4; display: flex; align-items: center; padding: 0 5px;">
+                <div style="width: 100%; height: 4px; background: white; position: relative;">
+                    <div
+                        style="position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid white;">
+                    </div>
+                </div>
+            </div>
+            <div style="flex: 1; text-align: center;">landmarks</div>
+        </div>
     </div>
-    <div class="card highlight text-center" style="margin-top: 20px;">
-        \[ \text{Localizability}(c) = \int_{S^2} p(y \mid c) \log_2 p(y \mid c) dy \]
+
+    <!-- Equation -->
+    <div class="fragment fade-in">
+        <p><strong>Metric:</strong> Localizability is the Negative Entropy.</p>
+        <div class="card highlight text-center">
+            \[ \text{Localizability}(c) = \int_{S^2} p(y \mid c) \log_2 p(y \mid c) dy \]
+        </div>
     </div>
 </section>
 
 <!-- Slide 5.1.10: Quantitative Results -->
 <section>
     <h3>State-of-the-Art Performance</h3>
-    <div class="grid-2">
-        <div>
-            <img src="assets/geoloc/plonk_quant_results.png" alt="Quantitative Results">
-            <p style="font-size: 0.6em;">SOTA on OSV-5M, iNaturalist21, YFCC100M.</p>
-        </div>
-        <div>
-            <img src="assets/geoloc/localizability.jpg" alt="Localizability">
-            <p style="font-size: 0.6em;">Localizability correlates with intuition.</p>
-        </div>
-    </div>
+    <p style="font-size: 0.6em; margin: 0 0 10px 0; color: var(--text-secondary);">Geoscore on OSV-5M (Higher is better)
+    </p>
+    <div id="geoscore-chart" style="width: 80%; height: 500px; margin: 0 auto;"></div>
+    <p class="fragment fade-in" style="font-size: 0.8em; margin-top: 20px;">
+        We achieve SoTA results on <strong>OSV-5M</strong>, <strong>YFCC-100M</strong>, and
+        <strong>iNaturalist21</strong> benchmarks.
+    </p>
+</section>
+
+<!-- Slide 5.1.11: Localizability Images -->
+<section>
+    <h3>Localizability Analysis</h3>
+    <img src="assets/geoloc/localizability.jpg" alt="Localizability Qualitative Results"
+        style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
+    <p style="font-size: 0.6em;">Our metric correlates with human intuition of "locatability".</p>
 </section>
 
 <!-- Slide 5.1.11: Qualitative Samples -->
 <section>
     <h3>Fun Samples: Localizing Pictures</h3>
     <div class="grid-2">
-        <img src="assets/geoloc/profile_picture.jpg" alt="Profile Picture">
-        <img src="assets/geoloc/map_pp.jpg" alt="Map Prediction">
+        <img src="assets/geoloc/profile_picture.jpg" alt="Profile Picture"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
+        <img src="assets/geoloc/map_pp.jpg" alt="Map Prediction"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
     </div>
 </section>
-
 <!-- Slide 5.1.12: Ketchup World Tour -->
+<!-- 
 <section>
     <h3>Ketchup Across the World</h3>
     <p class="text-secondary" style="font-size: 0.8em;">Recognizing the dog "Ketchup" in different locations.</p>
@@ -260,7 +295,6 @@
     </div>
 </section>
 
-<!-- Slide 5.1.13: Invading Species -->
 <section>
     <h3>Localizing Invading Species</h3>
     <div class="grid-2">
@@ -274,6 +308,7 @@
         </div>
     </div>
 </section>
+-->
 
 <!-- Slide 5.1.14: Out of Domain Generalization -->
 <section>
@@ -282,8 +317,10 @@
         <p>Model trained on <strong>Dashcams</strong> -> Tested on <strong>Nature</strong>.</p>
     </div>
     <div class="grid-2">
-        <img src="assets/geoloc/condor.jpg" alt="Condor">
-        <img src="assets/geoloc/map_condor_osv.jpg" alt="Condor Map">
+        <img src="assets/geoloc/condor.jpg" alt="Condor"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
+        <img src="assets/geoloc/map_condor_osv.jpg" alt="Condor Map"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
     </div>
 </section>
 
@@ -292,8 +329,10 @@
     <h3>Zero-Shot Generalization</h3>
     <p>Input: A stylized map of Paris.</p>
     <div class="grid-2">
-        <img src="assets/geoloc/paris_map.jpg" alt="Paris Map">
-        <img src="assets/geoloc/paris_map_loc.jpg" alt="Paris Location">
+        <img src="assets/geoloc/paris_map.jpg" alt="Paris Map"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
+        <img src="assets/geoloc/paris_map_loc.jpg" alt="Paris Location"
+            style="height: 80vh; width: auto; max-width: none; object-fit: contain;">
     </div>
 </section>
 
@@ -302,15 +341,18 @@
     <h3>Can you cheat in Geoguessr?</h3>
     <div class="grid-3">
         <div>
-            <img src="assets/geoloc/geoguessr_img.jpg">
+            <img src="assets/geoloc/geoguessr_img.jpg"
+                style="height: 60vh; width: auto; max-width: none; object-fit: contain;">
             <p>Game View</p>
         </div>
         <div>
-            <img src="assets/geoloc/geoguessr_gt.jpg">
+            <img src="assets/geoloc/geoguessr_gt.jpg"
+                style="height: 60vh; width: auto; max-width: none; object-fit: contain;">
             <p>Ground Truth</p>
         </div>
         <div>
-            <img src="assets/geoloc/geoguessr_plonk.jpg">
+            <img src="assets/geoloc/geoguessr_plonk.jpg"
+                style="height: 60vh; width: auto; max-width: none; object-fit: contain;">
             <p class="text-core">Plonk Prediction</p>
         </div>
     </div>
@@ -319,3 +361,4 @@
 <script src="slides/js/regression_comparison.js"></script>
 <script src="slides/js/regression_optimal_anim.js"></script>
 <script src="slides/js/flow_matching_likelihood_anim.js"></script>
+<script src="slides/js/geoscore_chart.js"></script>

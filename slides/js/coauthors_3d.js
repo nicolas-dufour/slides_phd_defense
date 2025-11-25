@@ -10,8 +10,10 @@ window.initCoAuthorsAnimation = function (containerId) {
     const CONFIG = {
         baseSize: 50, // Base radius for 1 paper
         sizeMultiplier: 12, // Extra radius per paper
-        repulsionStrength: 2.0, // Force to push apart
-        damping: 0.999, // Velocity decay
+        repulsionStrength: 1.5, // Force to push apart (reduced)
+        damping: 1.0, // No velocity decay
+        maxSpeed: 0.8, // Limit maximum speed
+        textSafeArea: 300, // Height reserved for text at the top
         mouseRepulsion: 500, // Mouse interaction radius
         bgDark: 0x121212,
         colors: [0x4FD1C5, 0xF6AD55, 0xFC8181, 0x68D391, 0x63B3ED] // Theme colors
@@ -144,9 +146,9 @@ window.initCoAuthorsAnimation = function (containerId) {
         const mesh = new THREE.Mesh(geometry, material);
         mesh.scale.set(radius, radius, 1);
 
-        // Random Position (avoiding edges initially)
+        // Random Position (avoiding edges initially and text area)
         mesh.position.x = (Math.random() - 0.5) * (width - 200);
-        mesh.position.y = (Math.random() - 0.5) * (height - 200);
+        mesh.position.y = (Math.random() - 0.5) * (height - 200 - CONFIG.textSafeArea) - (CONFIG.textSafeArea / 2);
 
         // Border Ring
         const borderGeo = new THREE.RingGeometry(1, 1.05, 64);
@@ -162,8 +164,8 @@ window.initCoAuthorsAnimation = function (containerId) {
             mesh: mesh,
             radius: radius,
             velocity: new THREE.Vector3(
-                (Math.random() - 0.5) * 0.05,
-                (Math.random() - 0.5) * 0.05,
+                (Math.random() - 0.5) * 0.2,
+                (Math.random() - 0.5) * 0.2,
                 0
             ),
             mass: radius // Mass proportional to size
@@ -251,8 +253,9 @@ window.initCoAuthorsAnimation = function (containerId) {
         for (let i = 0; i < bubbles.length; i++) {
             const b1 = bubbles[i];
 
-            // Apply damping to slow down over time/stabilize
+            // Apply damping (none if 1.0) and clamp speed
             b1.velocity.multiplyScalar(CONFIG.damping);
+            b1.velocity.clampLength(0, CONFIG.maxSpeed);
 
             // 1. Movement
             b1.mesh.position.add(b1.velocity);
@@ -261,6 +264,7 @@ window.initCoAuthorsAnimation = function (containerId) {
             const halfW = width / 2;
             const halfH = height / 2;
             const margin = b1.radius;
+            const topLimit = halfH - margin - CONFIG.textSafeArea;
 
             if (b1.mesh.position.x > halfW - margin) {
                 b1.mesh.position.x = halfW - margin;
@@ -270,8 +274,8 @@ window.initCoAuthorsAnimation = function (containerId) {
                 b1.velocity.x *= -1;
             }
 
-            if (b1.mesh.position.y > halfH - margin) {
-                b1.mesh.position.y = halfH - margin;
+            if (b1.mesh.position.y > topLimit) {
+                b1.mesh.position.y = topLimit;
                 b1.velocity.y *= -1;
             } else if (b1.mesh.position.y < -halfH + margin) {
                 b1.mesh.position.y = -halfH + margin;

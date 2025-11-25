@@ -502,3 +502,17 @@ body {
     background: var(--accent-core);
     border-radius: 3px;
 }
+
+/* Part Header Style */
+.reveal .part-title {
+    font-size: 8em;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to bottom right, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
