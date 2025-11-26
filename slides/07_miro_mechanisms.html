@@ -1,0 +1,93 @@
+<!-- MIRO Training Mechanism -->
+<section id="miro-slide">
+    <h3>MIRO Training Mechanism</h3>
+    <div class="card" style="height: 600px; position: relative;">
+        <div id="miroAnimation" style="width: 100%; height: 100%;"></div>
+        <!-- Hidden fragments to trigger animation steps -->
+        <div class="fragment" data-fragment-index="1"></div>
+        <div class="fragment" data-fragment-index="2"></div>
+        <div class="fragment" data-fragment-index="3"></div>
+        <div class="fragment" data-fragment-index="4"></div>
+        <div class="fragment" data-fragment-index="5"></div>
+    </div>
+    <script src="slides/js/p5.min.js"></script>
+    <script src="slides/js/miro_animation.js"></script>
+    <script>
+        // Function to check if we should start the animation
+        function checkAnimations() {
+            const currentSlide = Reveal.getCurrentSlide();
+            if (currentSlide.id === 'miro-slide') {
+                if (window.initMiroAnimation) {
+                    window.initMiroAnimation();
+                }
+            }
+        }
+
+        // Hook into Reveal.js events
+        if (window.Reveal) {
+            Reveal.on('slidechanged', checkAnimations);
+            Reveal.on('ready', checkAnimations);
+
+            // Also handle fragment events
+            Reveal.on('fragmentshown', event => {
+                if (window.miroAnim && typeof window.miroAnim.advance === 'function') {
+                    window.miroAnim.advance();
+                }
+            });
+            Reveal.on('fragmenthidden', event => {
+                if (window.miroAnim && typeof window.miroAnim.retreat === 'function') {
+                    window.miroAnim.retreat();
+                }
+            });
+        }
+    </script>
+</section>
+
+<!-- MIRO Inference Mechanism -->
+<section id="miro-inference-slide" data-transition="fade">
+    <h3>MIRO Inference Mechanism</h3>
+
+    <div class="card" style="height: 600px; width: 100%; position: relative; padding: 0;">
+        <!-- Animation Container -->
+        <div id="miroInferenceAnimation" style="width: 100%; height: 100%;"></div>
+
+        <!-- Hidden fragments to trigger animation steps -->
+        <div class="fragment" data-fragment-index="1" style="display:none;"></div>
+        <div class="fragment" data-fragment-index="2" style="display:none;"></div>
+        <div class="fragment" data-fragment-index="3" style="display:none;"></div>
+        <div class="fragment" data-fragment-index="4" style="display:none;"></div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="slides/js/p5.min.js"></script>
+    <script src="slides/js/miro_inference_animation.js"></script>
+
+    <script>
+        // Initialize animation when slide is visible
+        if (window.Reveal) {
+            function initIfActive(event) {
+                const currentSlide = event.currentSlide;
+                if (currentSlide && currentSlide.id === 'miro-inference-slide') {
+                    if (window.initMiroInferenceAnimation) {
+                        window.initMiroInferenceAnimation();
+                    }
+                }
+            }
+
+            Reveal.on('slidechanged', initIfActive);
+            Reveal.on('ready', initIfActive);
+
+            // Also handle fragment events
+            Reveal.on('fragmentshown', event => {
+                if (window.miroInferenceAnim && typeof window.miroInferenceAnim.advance === 'function') {
+                    window.miroInferenceAnim.advance();
+                }
+            });
+            Reveal.on('fragmenthidden', event => {
+                if (window.miroInferenceAnim && typeof window.miroInferenceAnim.retreat === 'function') {
+                    window.miroInferenceAnim.retreat();
+                }
+            });
+        }
+    </script>
+</section>

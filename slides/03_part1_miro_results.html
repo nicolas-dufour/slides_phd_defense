@@ -16,7 +16,7 @@
 </section>
 <!-- Slide 4.3.5: Efficiency -->
 <section id="miro-training-slide">
-    <h3>Faster Training Convergence</h3>
+    <h3>Faster Training</h3>
     <div class="grid-2" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 600px;">
         <div id="curve_aesthetic" class="plot-container" style="width: 100%; height: 100%;"></div>
         <div id="curve_imagereward" class="plot-container" style="width: 100%; height: 100%;"></div>
@@ -200,6 +200,71 @@
                     <img src="assets/miro/controlling_rewards/images_per_reward/rocket_wall/vqa.jpg" alt="VQA"
                         style="width: 100%; height: auto; border-radius: 4px;">
                     <p style="margin: 5px 0 0 0; font-size: 0.8em;">VQA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide: MIRO Single Stage Alignment -->
+<section>
+    <h3>MIRO: Single Stage Alignment</h3>
+
+    <div class="fit-screen">
+        <div class="pipeline-comparison-container">
+            <!-- Traditional Pipeline (Faded Reference) -->
+            <div class="pipeline-row" style="opacity: 0.3;">
+                <div class="pipeline-label">Traditional Pipeline</div>
+                <div class="pipeline-stages">
+                    <div class="stage-box web-data">Web-scale Data</div>
+
+                    <div class="arrow">→</div>
+                    <div class="stage-box">Pretrain</div>
+
+                    <div class="arrow">→</div>
+                    <div class="stage-box">Fine-tune</div>
+
+                    <div class="arrow">→</div>
+                    <div class="stage-box" style="position: relative;">
+                        RLHF / DPO
+                        <div class="reward-input-container">
+                            <div class="reward-input-arrow">↑</div>
+                            <div class="reward-box">Reward Model(s)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MIRO Pipeline -->
+            <div class="pipeline-row fragment fade-in">
+                <div class="pipeline-label text-core">MIRO (Single Stage)</div>
+                <div class="pipeline-stages">
+                    <div class="stage-box web-data" style="position: relative;">
+                        Web-scale Data
+                        <div class="reward-vector-container fragment fade-in">
+                            <div class="reward-vector-label">ŝ (rewards)</div>
+                            <div class="reward-vector-arrow">↓</div>
+                        </div>
+                    </div>
+
+                    <div class="arrow fragment fade-in">→</div>
+                    <div class="stage-box miro-model fragment fade-in">MIRO</div>
+
+                    <div class="arrow fragment fade-in">→</div>
+                    <div class="stage-box fragment fade-in">
+                        Test-time Control
+                        <div class="sliders-viz">
+                            <div class="slider-row">
+                                <div class="slider-fill" style="width: 70%"></div>
+                            </div>
+                            <div class="slider-row">
+                                <div class="slider-fill" style="width: 40%"></div>
+                            </div>
+                            <div class="slider-row">
+                                <div class="slider-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

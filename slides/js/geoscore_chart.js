@@ -1,9 +1,9 @@
 
-(function() {
+(function () {
     const runChart = () => {
         const containerId = "geoscore-chart";
         const container = document.getElementById(containerId);
-        
+
         if (!container) {
             // Retry after a short delay if container not found yet (though it should be)
             setTimeout(runChart, 100);
@@ -30,14 +30,21 @@
 
         // Dimensions
         const margin = { top: 20, right: 50, bottom: 40, left: 180 };
-        const width = container.clientWidth - margin.left - margin.right;
-        const height = 500 - margin.top - margin.bottom;
+
+        // Use fixed reference dimensions (optimized for 1920x1080 slides)
+        const refWidth = 1600; // ~80% of 1920
+        const refHeight = 500;
+
+        const width = refWidth - margin.left - margin.right;
+        const height = refHeight - margin.top - margin.bottom;
 
         // SVG
         const svg = d3.select("#" + containerId)
             .append("svg")
-            .attr("width", width + margin.left + margin.right)
-            .attr("height", height + margin.top + margin.bottom)
+            .attr("viewBox", `0 0 ${refWidth} ${refHeight}`)
+            .attr("preserveAspectRatio", "xMidYMid meet")
+            .style("width", "100%")
+            .style("height", "100%")
             .append("g")
             .attr("transform", `translate(${margin.left},${margin.top})`);
 

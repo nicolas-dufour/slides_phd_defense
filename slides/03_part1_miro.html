@@ -88,47 +88,99 @@
     </div>
 </section>
 
-<!-- Slide 4.3.4: MIRO Training -->
-<section id="miro-slide">
-    <h3>MIRO Training Mechanism</h3>
-    <div class="card" style="height: 600px; position: relative;">
-        <div id="miroAnimation" style="width: 100%; height: 100%;"></div>
-        <!-- Hidden fragments to trigger animation steps -->
-        <div class="fragment" data-fragment-index="1"></div>
-        <div class="fragment" data-fragment-index="2"></div>
-        <div class="fragment" data-fragment-index="3"></div>
-        <div class="fragment" data-fragment-index="4"></div>
-        <div class="fragment" data-fragment-index="5"></div>
+<!-- Slide 4.3.4: Training MIRO -->
+<section id="training-miro">
+    <h3>Training MIRO</h3>
+    <div class="card text-center" style="margin-top: 40px; padding: 40px;">
+        <p style="margin-bottom: 30px; font-size: 0.8em;" class="text-secondary">Recall: CAD Loss (Flow Matching formulation)</p>
+        
+        <!-- Equation Container -->
+        <div id="miro-equation-container" style="font-size: 1.6em; display: flex; justify-content: center; align-items: baseline; gap: 2px; min-height: 80px;">
+             <!-- Static part 1 -->
+             <span>\( \mathcal{L} = \mathbb{E} [ || v_t - v_\theta(x_t, t, \)</span>
+             
+             <!-- Morphing part -->
+             <div id="miro-morph-target" style="position: relative; display: inline-block; width: 40px; height: 1em; vertical-align: bottom; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+                 
+                 <!-- State 1: c -->
+                 <div class="morph-content initial" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; text-align: center; transition: all 0.8s ease;">
+                    <span style="color: #4FD1C5;">\( c \)</span>
+                 </div>
+                 
+                 <!-- State 2: r_1...r_N -->
+                 <div class="morph-content final" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; opacity: 0; transition: all 0.8s ease;">
+                    <span style="color: #F59E0B;">\( r_1, \dots, r_N \)</span>
+                 </div>
+                 
+             </div>
+             
+             <!-- Static part 2 -->
+             <span>\( ) ||^2 ] \)</span>
+        </div>
+        
+        <p id="miro-caption" class="text-secondary" style="margin-top: 40px; height: 1.5em; transition: opacity 0.5s;">
+            Condition on a single coherence score <span style="color: #4FD1C5">c</span>.
+        </p>
     </div>
-    <script src="slides/js/p5.min.js"></script>
-    <script src="slides/js/miro_animation.js"></script>
-    <script>
-        // Function to check if we should start the animation
-        function checkAnimations() {
-            const currentSlide = Reveal.getCurrentSlide();
-            if (currentSlide.id === 'miro-slide') {
-                if (window.initMiroAnimation) {
-                    window.initMiroAnimation();
-                }
-            }
-        }
+    
+    <!-- Trigger for animation -->
+    <div class="fragment" id="trigger-miro-morph"></div>
+    
+    <script src="slides/js/miro_training.js"></script>
+</section>
 
-        // Hook into Reveal.js events
-        if (window.Reveal) {
-            Reveal.on('slidechanged', checkAnimations);
-            Reveal.on('ready', checkAnimations);
+<!-- Slide 4.3.5: Inference MIRO -->
+<section id="inference-miro">
+    <h3>MIRO Inference</h3>
+    <div class="card text-center" style="margin-top: 40px; padding: 40px;">
+        <p style="margin-bottom: 30px; font-size: 0.8em;" class="text-secondary">Generalized Guidance Equation</p>
+        
+        <div id="miro-inference-equation" style="font-size: 1.3em; display: flex; justify-content: center; align-items: baseline; gap: 2px; flex-wrap: wrap; min-height: 80px;">
+             <!-- LHS -->
+             <span>\( \hat{v}_{\theta}(x) = v_{\theta}(x, \)</span>
+             
+             <!-- Morph 1: 1 -> s+ -->
+             <div class="miro-inference-morph" style="position: relative; display: inline-block; width: 30px; height: 1em; vertical-align: bottom; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+                 <div class="morph-content initial" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; text-align: center; transition: all 0.8s ease;">
+                    <span style="color: #4FD1C5;">\( 1 \)</span>
+                 </div>
+                 <div class="morph-content final" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; opacity: 0; transition: all 0.8s ease;">
+                    <span style="color: #4FD1C5;">\( s_1^+, \dots, s_N^+ \)</span>
+                 </div>
+             </div>
 
-            // Also handle fragment events
-            Reveal.on('fragmentshown', event => {
-                if (window.miroAnim && typeof window.miroAnim.advance === 'function') {
-                    window.miroAnim.advance();
-                }
-            });
-            Reveal.on('fragmenthidden', event => {
-                if (window.miroAnim && typeof window.miroAnim.retreat === 'function') {
-                    window.miroAnim.retreat();
-                }
-            });
-        }
-    </script>
+             <span>\( ) + \omega [ v_{\theta}(x, \)</span>
+             
+             <!-- Morph 2: 1 -> s+ -->
+             <div class="miro-inference-morph" style="position: relative; display: inline-block; width: 30px; height: 1em; vertical-align: bottom; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+                 <div class="morph-content initial" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; text-align: center; transition: all 0.8s ease;">
+                    <span style="color: #4FD1C5;">\( 1 \)</span>
+                 </div>
+                 <div class="morph-content final" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; opacity: 0; transition: all 0.8s ease;">
+                    <span style="color: #4FD1C5;">\( s_1^+, \dots, s_N^+ \)</span>
+                 </div>
+             </div>
+
+             <span>\( ) - v_{\theta}(x, \)</span>
+
+             <!-- Morph 3: 0 -> s- -->
+             <div class="miro-inference-morph" style="position: relative; display: inline-block; width: 30px; height: 1em; vertical-align: bottom; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+                 <div class="morph-content initial" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; text-align: center; transition: all 0.8s ease;">
+                    <span style="color: #F59E0B;">\( 0 \)</span>
+                 </div>
+                 <div class="morph-content final" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; white-space: nowrap; opacity: 0; transition: all 0.8s ease;">
+                    <span style="color: #F59E0B;">\( s_1^-, \dots, s_N^- \)</span>
+                 </div>
+             </div>
+             
+             <span>\( ) ] \)</span>
+        </div>
+        
+        <p id="miro-inference-caption" class="text-secondary" style="margin-top: 40px; height: 1.5em; transition: opacity 0.5s;">
+            Standard Guidance: Condition on <span style="color: #4FD1C5">1</span> and <span style="color: #F59E0B">0</span>.
+        </p>
+    </div>
+    
+    <div class="fragment" id="trigger-miro-inference-morph"></div>
+    <script src="slides/js/miro_inference.js"></script>
 </section>

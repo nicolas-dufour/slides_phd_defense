@@ -5,9 +5,80 @@
             style="text-transform: uppercase; letter-spacing: 0.1em; background: linear-gradient(to right, var(--accent-core), var(--accent-highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
             Efficient Generative Models</h1>
         <h2 style="font-weight: 300; color: var(--text-primary);">through Conditioning</h2>
-        <div style="margin-top: 60px;">
+        <div style="margin-top: 30px;">
             <p style="font-size: 1.5em; font-weight: bold;">Nicolas Dufour</p>
             <p class="text-secondary">PhD Defense • 26/11/2025</p>
+        </div>
+
+        <!-- Jury List -->
+        <div
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px; font-size: 0.45em; text-align: left; width: 95%; margin-left: auto; margin-right: auto;">
+            <!-- Left Column -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Alyosha Efros</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Rapporteur</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Professor, UC Berkeley</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Patrick Pérez</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Rapporteur</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Research Director and CEO, Kyutai</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Tero Karras</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Examinateur</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, NVIDIA</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Diane Larlus</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Examinatrice</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, Naver Labs
+                        Europe</div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Giorgos Tolias</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Examinateur</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Associate Professor, CTU Prague</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Vicky Kalogeiton</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Co-Directrice de thèse</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Professor, École Polytechnique</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">David Picard</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Co-Directeur de thèse</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Research Director, École des Ponts
+                        ParisTech</div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="font-size: 1.2em;">Loic Landrieu</strong>
+                        <span style="font-style: italic; color: var(--text-secondary);">Invité</span>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Research Director, École des Ponts
+                        ParisTech</div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -534,76 +605,264 @@
     <h3>Learning the Data Distribution</h3>
     <div class="grid-2">
         <div class="card">
-            <p><strong>Objective:</strong> Learn to sample from $p_{data}(x)$.</p>
-            <p><strong>Challenge:</strong> $p_{data}$ is complex and high-dimensional.</p>
-            <p class="fragment fade-in"><strong>Idea:</strong> Don't model $p(x)$ directly. Model the <strong
-                    class="text-core">Vector Field</strong> that points to it.</p>
+            <div class="fragment fade-in">
+                <h4 style="color: var(--accent-core); margin-bottom: 10px;">The Goal</h4>
+                <p style="margin-top: 0;">Generate new samples from the complex data distribution $p_{data}(x)$.</p>
+            </div>
+
+            <div class="fragment fade-in" style="margin-top: 20px;">
+                <h4 style="color: var(--text-secondary); margin-bottom: 10px;">The Challenge</h4>
+                <p style="margin-top: 0;">Data lives on a thin, complex manifold in high-dimensional space.</p>
+            </div>
+
+            <div class="fragment fade-in" style="margin-top: 20px;">
+                <h4 style="color: var(--accent-highlight); margin-bottom: 10px;">The Solution</h4>
+                <p style="margin-top: 0;">Learn a <strong>Vector Field</strong> that transports a simple noise
+                    distribution onto the data manifold.</p>
+            </div>
         </div>
-        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
+        <div
+            style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; position: relative;">
             <canvas id="vector-field-canvas" style="width: 100%; height: 100%;"></canvas>
-        </div>
-    </div>
-</section>
-
-<!-- Slide 3.9: Diffusion: The Forward Process (Animation) -->
-<section>
-    <h3>Destroying Information</h3>
-    <div class="grid-2">
-        <div class="card">
-            <p><strong>Forward Process:</strong> Slowly add noise until data becomes pure Gaussian noise.</p>
-            <div style="margin: 20px 0;">
-                $$q(x_t | x_{t-1}) = \mathcal{N}(x_t; \sqrt{1-\beta_t}x_{t-1}, \beta_t I)$$
+            <div
+                style="position: absolute; bottom: 20px; left: 20px; font-size: 0.8em; color: rgba(255,255,255,0.5); pointer-events: none;">
+                Initial Noise $p(z)$
             </div>
-            <p class="text-secondary">This process is fixed and requires no learning.</p>
-        </div>
-        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
-            <canvas id="forward-diffusion-canvas" style="width: 100%; height: 100%;"></canvas>
-        </div>
-    </div>
-</section>
-
-<!-- Slide 3.10: Diffusion: The Reverse Process (Animation) -->
-<section>
-    <h3>Creating Information</h3>
-    <div class="grid-2">
-        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
-            <canvas id="reverse-diffusion-canvas" style="width: 100%; height: 100%;"></canvas>
-        </div>
-        <div class="card">
-            <p><strong>Reverse Process:</strong> Learn to remove the noise step-by-step.</p>
-            <p><strong>Training:</strong> Predict the noise $\epsilon$ added at each step.</p>
-            <div style="margin: 20px 0;">
-                $$\mathcal{L} = ||\epsilon - \epsilon_\theta(x_t, t)||^2$$
+            <div
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.8em; color: var(--accent-core); font-weight: bold; text-shadow: 0 0 10px rgba(0,0,0,0.8); pointer-events: none;">
+                Data Manifold
             </div>
         </div>
     </div>
 </section>
 
-<!-- Slide 3.11: Flow Matching (Animation) -->
+<!-- Slide 3.9: Score-Based Diffusion -->
 <section>
-    <h3>Unifying Perspective: Flow Matching</h3>
-    <div class="grid-2">
-        <div class="card">
-            <ul>
-                <li class="fragment fade-in"><strong>Diffusion</strong> is a specific path (SDE).</li>
-                <li class="fragment fade-in"><strong>Flow Matching</strong> generalizes this to <em>any</em> path (ODE).
-                </li>
-                <li class="fragment fade-in">We learn a velocity field $v_t(x)$ that transports probability mass.</li>
-                <li class="fragment fade-in text-core">Allows for straighter, faster paths.</li>
-            </ul>
+    <h3 style="margin-top: -20px;">Diffusion via Score-based Modeling</h3>
+
+    <!-- Combined Row: Animations + Explanations in Columns -->
+    <div class="grid-3" style="width: 100%; margin-top: 10px; height: 500px;">
+
+        <!-- Column 1: Forward Process -->
+        <div class="fragment fade-in" style="display: flex; flex-direction: column; height: 100%;">
+            <div id="forward-process-canvas"
+                style="flex: 1; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+            <div class="card"
+                style="margin: 15px 0 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: center; flex-shrink: 0; min-height: 140px;">
+                <h4 style="color: var(--accent-core); font-size: 1.1em; margin-bottom: 10px;">Forward Process</h4>
+                <p style="font-size: 0.8em; margin: 0; line-height: 1.4;">
+                    Slowly destroy data structure with Gaussian noise:
+                    <br>
+                    <span style="font-size: 0.9em;">$$ d\mathbf{x} = \mathbf{f}(\mathbf{x}, t)dt + g(t)d\mathbf{w}
+                        $$</span>
+                </p>
+            </div>
         </div>
-        <div style="height: 400px; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;">
-            <canvas id="flow-matching-canvas" style="width: 100%; height: 100%;"></canvas>
+
+        <!-- Column 2: Score Function -->
+        <div class="fragment fade-in" style="display: flex; flex-direction: column; height: 100%;">
+            <div id="score-function-canvas"
+                style="flex: 1; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+            <div class="card"
+                style="margin: 15px 0 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: center; flex-shrink: 0; min-height: 140px;">
+                <h4 style="color: var(--text-secondary); font-size: 1.1em; margin-bottom: 10px;">The Score Function</h4>
+                <p style="font-size: 0.8em; margin: 0; line-height: 1.4;">
+                    Points back to high density regions:
+                    <br>
+                    <span style="font-size: 0.9em;">$$ \mathbf{s}(\mathbf{x}, t) = \nabla_\mathbf{x} \log
+                        p_t(\mathbf{x}) $$</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Column 3: Reverse Process -->
+        <div class="fragment fade-in" style="display: flex; flex-direction: column; height: 100%;">
+            <div id="reverse-process-canvas"
+                style="flex: 1; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+            <div class="card"
+                style="margin: 15px 0 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: center; flex-shrink: 0; min-height: 140px;">
+                <h4 style="color: var(--accent-highlight); font-size: 1.1em; margin-bottom: 10px;">Reverse Process</h4>
+                <p style="font-size: 0.8em; margin: 0; line-height: 1.4;">
+                    Generate data by reversing the SDE:
+                    <br>
+                    <span style="font-size: 0.85em;">$$ d\mathbf{x} = [\mathbf{f} - g^2\mathbf{s}]dt + g
+                        d\bar{\mathbf{w}} $$</span>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.10: Learning the Score -->
+<section>
+    <h3>Learning the Score</h3>
+    <div class="grid-2" style="gap: 40px; margin-top: 30px; align-items: center;">
+
+        <!-- The Problem -->
+        <div class="fragment fade-in" style="text-align: left;">
+            <div
+                style="background: rgba(255, 100, 100, 0.1); border: 1px solid rgba(255, 100, 100, 0.3); padding: 30px; border-radius: 16px;">
+                <h4 style="color: #ff8888; margin-top: 0;">The Problem</h4>
+                <p>
+                    To reverse the diffusion, we need the score:
+                    <br>
+                    $$ \nabla_\mathbf{x} \log p_t(\mathbf{x}) $$
+                </p>
+                <p>
+                    But we <strong>don't know</strong> the true data distribution $p_{data}(\mathbf{x})$, making the
+                    marginal $p_t(\mathbf{x})$ intractable.
+                </p>
+            </div>
+        </div>
+
+        <!-- The Solution -->
+        <div class="fragment fade-in" style="text-align: left;">
+            <div
+                style="background: rgba(100, 255, 218, 0.1); border: 1px solid var(--accent-core); padding: 30px; border-radius: 16px;">
+                <h4 style="color: var(--accent-core); margin-top: 0;">The Solution</h4>
+                <p>
+                    <strong>Score Matching:</strong> Train a Neural Network $s_\theta(\mathbf{x}, t)$ to approximate the
+                    score.
+                </p>
+                <hr style="opacity: 0.2; margin: 20px 0;">
+                <p style="font-size: 0.9em;">
+                    <span style="color: var(--accent-highlight);">Key Insight:</span> For Gaussian diffusion, the score
+                    is proportional to the noise!
+                    <br>
+                    $$ \nabla_\mathbf{x} \log p(\mathbf{x}_t | \mathbf{x}_0) \propto - \epsilon $$
+                </p>
+                <div
+                    style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center;">
+                    <p style="margin: 0; font-size: 1.1em;">
+                        $$ \mathcal{L} = \mathbb{E}_{t, \mathbf{x}_0, \epsilon} \left[ \| \epsilon -
+                        \epsilon_\theta(\mathbf{x}_t, t) \|^2 \right] $$
+                    </p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.8em; color: var(--text-secondary);">
+                        where $\mathbf{x}_t = \alpha_t \mathbf{x}_0 + \sigma_t \epsilon$
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Slide 3.11: From Score to Velocity -->
+<section>
+    <h3>From Score to Velocity</h3>
+    <div class="grid-2" style="align-items: center; gap: 20px;">
+        <div style="text-align: left;">
+            <p class="fragment fade-in">
+                We can generate data by simulating the <strong>Stochastic Differential Equation (SDE)</strong>:
+                <br>
+                <span style="color: var(--accent-core); font-size: 0.9em;">$$ d\mathbf{x} = [\mathbf{f}(\mathbf{x}, t) -
+                    g^2(t) \nabla
+                    \log p_t(\mathbf{x})] dt + g(t) d\bar{\mathbf{w}} $$</span>
+            </p>
+            <p class="fragment fade-in" style="margin-top: 30px;">
+                <span style="font-size: 1.5em;">💡</span> <strong>Key Insight:</strong>
+                <br>
+                For every diffusion SDE, there exists a <span class="text-highlight">Deterministic ODE</span> with the
+                <strong>same marginal distributions</strong> $p_t(\mathbf{x})$.
+            </p>
+        </div>
+
+        <div class="fragment fade-in"
+            style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 16px; border: 1px solid var(--accent-highlight);">
+            <h4 style="color: var(--accent-highlight); margin-top: 0;">Probability Flow ODE</h4>
+            <p>
+                By removing the noise term and adjusting the drift:
+            </p>
+            <p style="font-size: 0.9em;">
+                $$ d\mathbf{x} = \underbrace{[\mathbf{f}(\mathbf{x}, t) - \frac{1}{2}g^2(t) \nabla \log
+                p_t(\mathbf{x})]}_{\mathbf{v}_t(\mathbf{x})} dt $$
+            </p>
+            <p>
+                This defines a <strong>Velocity Field</strong> $\mathbf{v}_t(\mathbf{x})$ that transports the noise
+                distribution to the data distribution deterministically.
+            </p>
         </div>
     </div>
 </section>
+
+<!-- Slide 3.12: SDE vs ODE Animation -->
+<section>
+    <h3>SDE vs ODE Trajectories</h3>
+    <div style="display: flex; flex-direction: column; height: 800px; gap: 20px;">
+        <!-- SDE -->
+        <div style="display: flex; flex-direction: column; flex: 1;">
+            <h4 style="color: var(--accent-core); margin: 0 0 5px 0; font-size: 1em;">Stochastic SDE</h4>
+            <div id="sde-canvas"
+                style="flex: 1; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+        </div>
+
+        <!-- ODE -->
+        <div style="display: flex; flex-direction: column; flex: 1;">
+            <h4 style="color: var(--accent-highlight); margin: 0 0 5px 0; font-size: 1em;">Probability Flow ODE</h4>
+            <div id="ode-canvas"
+                style="flex: 1; background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Slide 3.13: Flow Matching -->
+<section>
+    <h3>Introduction to Flow Matching</h3>
+    <div class="grid-2" style="align-items: center; gap: 40px;">
+        <div style="text-align: left;">
+            <h4 style="color: var(--accent-core);">Why learn the Score?</h4>
+            <p class="fragment fade-in">
+                If our goal is deterministic generation (ODE), indirectly learning the score to define the velocity is
+                inefficient.
+            </p>
+
+            <h4 style="color: var(--accent-highlight); margin-top: 30px;">Directly Learn the Velocity</h4>
+            <p class="fragment fade-in">
+                <strong>Flow Matching</strong> proposes to regress the velocity field $\mathbf{v}_t(\mathbf{x})$
+                directly.
+            </p>
+        </div>
+
+        <div class="fragment fade-in"
+            style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="margin-top: 0;">Flow Matching Objective</h4>
+            <p>
+                Regress the vector field that generates the target path:
+            </p>
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                $$ \mathcal{L}_{FM} = \mathbb{E}_{t, \mathbf{x}} \left[ \| \mathbf{v}_\theta(\mathbf{x}, t) -
+                \mathbf{u}_t(\mathbf{x}) \|^2 \right] $$
+                <div
+                    style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; padding-top: 10px; font-size: 0.85em; color: var(--text-secondary);">
+                    For straight paths (Optimal Transport), the target velocity is simply:
+                    <br>
+                    <span style="color: var(--accent-highlight);">$$ \mathbf{u}_t(\mathbf{x}) = \mathbf{x}_{data} -
+                        \mathbf{x}_{noise} $$</span>
+                </div>
+            </div>
+            <p style="font-size: 0.9em; color: var(--text-secondary);">
+                We can choose simple target paths (e.g., straight lines), leading to faster sampling and easier
+                training.
+            </p>
+        </div>
+    </div>
+</section>
+
 
 <script src="slides/js/related_work.js"></script>
 <script src="slides/js/generative_landscape.js"></script>
+<script src="slides/js/score_diffusion.js"></script>
+<script src="slides/js/flow_matching.js"></script>
 <script>
     // Initialize animations when the script loads
     if (window.initVectorFieldAnimation) window.initVectorFieldAnimation('vector-field-canvas');
-    if (window.initForwardDiffusionAnimation) window.initForwardDiffusionAnimation('forward-diffusion-canvas');
-    if (window.initReverseDiffusionAnimation) window.initReverseDiffusionAnimation('reverse-diffusion-canvas');
-    if (window.initFlowMatchingAnimation) window.initFlowMatchingAnimation('flow-matching-canvas');
+    if (window.initAllScoreAnimations) window.initAllScoreAnimations();
+    if (window.initSdeAnimation) window.initSdeAnimation();
+    if (window.initOdeAnimation) window.initOdeAnimation();
 </script>
