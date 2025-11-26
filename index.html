@@ -13,6 +13,14 @@
 </head>
 
 <body>
+    <!-- Global Backgrounds -->
+    <div id="intro-background"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
+    <div id="intro-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(circle at center, rgba(10,25,47,0.4) 0%, rgba(10,25,47,0.8) 80%); pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
+
     <div class="reveal">
         <div class="slides">
             <!-- Slides will be injected here by JavaScript -->
@@ -24,6 +32,8 @@
     <script src="js/reveal/plugin/highlight/highlight.js"></script>
     <script src="js/d3.v7.min.js"></script>
     <script src="js/p5.min.js"></script>
+    <script src="js/three.min.js"></script>
+
 
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
@@ -100,7 +110,26 @@
                 maxScale: 2.0,
                 plugins: [RevealMath.KaTeX, RevealHighlight]
             }).then(() => {
+                // Initialize Intro Animation globally
+                if (window.initIntroAnimation) {
+                    window.initIntroAnimation('intro-background');
+                }
+
+                // Handle Intro Visibility
+                const updateIntroVisibility = (currentSlide) => {
+                    const isIntro = currentSlide.getAttribute('data-state') === 'intro-active';
+                    const bg = document.getElementById('intro-background');
+                    const overlay = document.getElementById('intro-overlay');
+                    if (bg) bg.style.opacity = isIntro ? '1' : '0';
+                    if (overlay) overlay.style.opacity = isIntro ? '1' : '0';
+                };
+
+                // Initial check
+                updateIntroVisibility(Reveal.getCurrentSlide());
+
                 Reveal.on('slidechanged', event => {
+                    updateIntroVisibility(event.currentSlide);
+
                     const videos = event.currentSlide.querySelectorAll('video[data-autoplay]');
                     videos.forEach(video => {
                         video.currentTime = 0;

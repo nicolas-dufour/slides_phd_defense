@@ -1,18 +1,30 @@
 <!-- Slide 1: Cover -->
-<section>
-    <div class="fit-screen">
+<section data-state="intro-active">
+    <!-- 3D Background Container -->
+    <div id="intro-background"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;">
+    </div>
+    <!-- Dark Overlay for Readability -->
+    <div
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background: radial-gradient(circle at center, rgba(10,25,47,0.4) 0%, rgba(10,25,47,0.8) 80%); pointer-events: none;">
+    </div>
+
+    <!-- Content Overlay -->
+    <div class="fit-screen" style="z-index: 1; position: relative;">
         <h1 class="r-fit-text"
-            style="text-transform: uppercase; letter-spacing: 0.1em; background: linear-gradient(to right, var(--accent-core), var(--accent-highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            style="text-transform: uppercase; letter-spacing: 0.1em; background: linear-gradient(to right, var(--accent-core), var(--accent-highlight)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(79,209,197,0.3));">
             Efficient Generative Models</h1>
-        <h2 style="font-weight: 300; color: var(--text-primary);">through Conditioning</h2>
+        <h2 style="font-weight: 300; color: var(--text-primary); text-shadow: 0 2px 10px rgba(0,0,0,0.5);">through
+            Conditioning</h2>
         <div style="margin-top: 30px;">
-            <p style="font-size: 1.5em; font-weight: bold;">Nicolas Dufour</p>
-            <p class="text-secondary">PhD Defense • 26/11/2025</p>
+            <p style="font-size: 1.5em; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Nicolas Dufour
+            </p>
+            <p class="text-secondary" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">PhD Defense • 26/11/2025</p>
         </div>
 
         <!-- Jury List -->
         <div
-            style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px; font-size: 0.45em; text-align: left; width: 95%; margin-left: auto; margin-right: auto;">
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px; font-size: 0.45em; text-align: left; width: 95%; margin-left: auto; margin-right: auto; background: rgba(0,0,0,0.3); padding: 30px; border-radius: 20px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.05);">
             <!-- Left Column -->
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 <div>
@@ -27,21 +39,24 @@
                         <strong style="font-size: 1.2em;">Patrick Pérez</strong>
                         <span style="font-style: italic; color: var(--text-secondary);">Rapporteur</span>
                     </div>
-                    <div style="color: var(--text-secondary); font-size: 0.9em;">Research Director and CEO, Kyutai</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Research Director and CEO, Kyutai
+                    </div>
                 </div>
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: baseline;">
                         <strong style="font-size: 1.2em;">Tero Karras</strong>
                         <span style="font-style: italic; color: var(--text-secondary);">Examinateur</span>
                     </div>
-                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, NVIDIA</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, NVIDIA
+                    </div>
                 </div>
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: baseline;">
                         <strong style="font-size: 1.2em;">Diane Larlus</strong>
                         <span style="font-style: italic; color: var(--text-secondary);">Examinatrice</span>
                     </div>
-                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, Naver Labs
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Senior Research Scientist, Naver
+                        Labs
                         Europe</div>
                 </div>
             </div>
@@ -51,9 +66,10 @@
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: baseline;">
                         <strong style="font-size: 1.2em;">Giorgos Tolias</strong>
-                        <span style="font-style: italic; color: var(--text-secondary);">Examinateur</span>
+                        <span style="font-style: italic; color: var(--text-secondary);">Président</span>
                     </div>
-                    <div style="color: var(--text-secondary); font-size: 0.9em;">Associate Professor, CTU Prague</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9em;">Associate Professor, CTU Prague
+                    </div>
                 </div>
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: baseline;">
@@ -81,6 +97,24 @@
             </div>
         </div>
     </div>
+
+    <!-- Scripts for 3D Animation -->
+    <!-- <script src="../js/three.min.js"></script> Loaded globally -->
+    <script src="../js/intro_3d_scene.js"></script>
+    <script>
+        // Initialize animation when the slide is ready
+        // Since this is the first slide, we can try initializing immediately if the script is loaded
+        if (window.initIntroAnimation) {
+            window.initIntroAnimation('intro-background');
+        }
+
+        // Also listen for the state event in case of navigation
+        Reveal.addEventListener('intro-active', () => {
+            if (window.initIntroAnimation) {
+                window.initIntroAnimation('intro-background');
+            }
+        });
+    </script>
 </section>
 
 <!-- Slide 3.1: The Generative Revolution -->
