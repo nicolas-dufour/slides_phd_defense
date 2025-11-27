@@ -17,6 +17,18 @@
     <div id="intro-background"
         style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
     </div>
+    <div id="generative-background"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
+    <div id="part1-background"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
+    <div id="part2-background"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
+    <div id="questions-background"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
+    </div>
     <div id="intro-overlay"
         style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(circle at center, rgba(10,25,47,0.4) 0%, rgba(10,25,47,0.8) 80%); pointer-events: none; opacity: 0; transition: opacity 1s ease-in-out;">
     </div>
@@ -33,6 +45,11 @@
     <script src="js/d3.v7.min.js"></script>
     <script src="js/p5.min.js"></script>
     <script src="js/three.min.js"></script>
+    <script src="js/intro_3d_scene.js"></script>
+    <script src="js/generative_models_bg.js"></script>
+    <script src="js/part1_text_to_image_bg.js"></script>
+    <script src="js/part2_geolocation_bg.js"></script>
+    <script src="js/questions_bg.js"></script>
 
 
     <script>
@@ -114,21 +131,61 @@
                 if (window.initIntroAnimation) {
                     window.initIntroAnimation('intro-background');
                 }
+                if (window.initGenerativeBg) {
+                    window.initGenerativeBg('generative-background');
+                }
+                if (window.initPart1Bg) {
+                    window.initPart1Bg('part1-background');
+                }
+                if (window.initPart2Bg) {
+                    window.initPart2Bg('part2-background');
+                }
+                if (window.initQuestionsBg) {
+                    window.initQuestionsBg('questions-background');
+                }
 
-                // Handle Intro Visibility
-                const updateIntroVisibility = (currentSlide) => {
-                    const isIntro = currentSlide.getAttribute('data-state') === 'intro-active';
-                    const bg = document.getElementById('intro-background');
-                    const overlay = document.getElementById('intro-overlay');
-                    if (bg) bg.style.opacity = isIntro ? '1' : '0';
-                    if (overlay) overlay.style.opacity = isIntro ? '1' : '0';
+                // Handle Background Visibility
+                const updateBackgroundVisibility = (currentSlide) => {
+                    const state = currentSlide.getAttribute('data-state');
+
+                    const introBg = document.getElementById('intro-background');
+                    const genBg = document.getElementById('generative-background');
+                    const part1Bg = document.getElementById('part1-background');
+                    const part2Bg = document.getElementById('part2-background');
+                    const questBg = document.getElementById('questions-background');
+                    const overlay = document.getElementById('intro-overlay'); // Shared overlay
+
+                    // Reset all
+                    if (introBg) introBg.style.opacity = '0';
+                    if (genBg) genBg.style.opacity = '0';
+                    if (part1Bg) part1Bg.style.opacity = '0';
+                    if (part2Bg) part2Bg.style.opacity = '0';
+                    if (questBg) questBg.style.opacity = '0';
+                    if (overlay) overlay.style.opacity = '0';
+
+                    if (state === 'intro-active') {
+                        if (introBg) introBg.style.opacity = '1';
+                        if (overlay) overlay.style.opacity = '1';
+                    } else if (state === 'generative-active') {
+                        if (genBg) genBg.style.opacity = '1';
+                        if (overlay) overlay.style.opacity = '1';
+                    } else if (state === 'part1-active') {
+                        if (part1Bg) part1Bg.style.opacity = '1';
+                        if (overlay) overlay.style.opacity = '1';
+                    } else if (state === 'part2-active') {
+                        if (part2Bg) part2Bg.style.opacity = '1';
+                        if (overlay) overlay.style.opacity = '1';
+                    } else if (state === 'questions-active') {
+                        if (questBg) questBg.style.opacity = '1';
+                        if (overlay) overlay.style.opacity = '1';
+                    }
                 };
 
                 // Initial check
-                updateIntroVisibility(Reveal.getCurrentSlide());
+                updateBackgroundVisibility(Reveal.getCurrentSlide());
 
                 Reveal.on('slidechanged', event => {
-                    updateIntroVisibility(event.currentSlide);
+                    updateBackgroundVisibility(event.currentSlide);
 
                     const videos = event.currentSlide.querySelectorAll('video[data-autoplay]');
                     videos.forEach(video => {
